@@ -110,6 +110,8 @@ I'm always open to new ideas, a good exchange of insights, or just a chat about 
 </p>
 
 <br>
+<br>
+<br>
 
 <p align="center">
   <img src="./assets/chest.svg?v=74d329ab2563" alt="A dwarf opens a treasure chest and a gem in the shape of a heart rises out of it. Then he picks up a rubber duck and loses two levels" width="372"><br>
