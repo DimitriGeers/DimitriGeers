@@ -28,7 +28,7 @@ I never stop learning, whether that means a new technology or a better way to le
 
 *By night: Programmer, Automation & IoT Enthusiast, Gamer*
 
-<img src="./assets/forge.svg?v=94c1e78c0873" alt="A forge joined to the mine by ladders: a dwarf hammers at an anvil beside a furnace, under two banners, while a small clockwork machine carries crates along a belt by itself" width="100%">
+<img src="./assets/forge.svg?v=8c990465a931" alt="A forge joined to the mine by ladders: a dwarf hammers at an anvil beside a furnace, under two banners, while a small treasure chest with teeth sits on a belt and eats the crates" width="100%">
 
 When the professional helmet comes off, I light the forge.
 
