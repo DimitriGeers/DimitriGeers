@@ -22,7 +22,9 @@ STEPPED, EXTRA = 120, 12  # this one is EXTRA higher on the left and EXTRA lower
 # Its edges: from this column on, the rock starts or ends at this height.
 TOP = ((0, -12), (56, -8), (70, -4), (92, 0), (150, 3), (212, 5))
 BOTTOM = ((0, 35), (16, 40), (42, 45), (68, 51), (90, 57), (102, 64), (218, 60), (230, 54))
-CRUMBS = ((67, -12, 3), (82, -9, 2), (103, -5, 4), (163, -2, 2), (224, 0, 3), (5, 40, 4), (29, 46, 2), (54, 52, 4), (81, 58, 3), (235, 60, 2))
+# Loose blocks: the place, the size, and how many blocks are stuck to it.
+CRUMBS = ((67, -12, 3, 0), (80, -10, 3, 1), (103, -6, 4, 1), (163, -3, 2, 1), (222, -1, 3, 1), (4, 39, 4, 2), (29, 46, 2, 0), (49, 50, 4, 1),
+          (80, 57, 3, 1), (235, 59, 3, 0))
 STEPPED_ORE = ((8, 29, gate.GOLD), (50, 36, gate.GEM), (82, 44, gate.GOLD), (96, 30, gate.COAL), (148, 54, gate.GEM), (153, 56, gate.GEM),
                (196, 50, gate.GOLD), (207, 34, gate.COAL), (226, 44, gate.GEM), (44, -6, gate.GOLD), (120, 3, gate.COAL))
 
@@ -32,7 +34,16 @@ KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkk
 KOBOLD_COLOURS = dict(c="#FFF7D6", k="#A9784F", K="#7A5236", e=stone.GOLD_LIGHT, n="#3B2618", w="#FFFFFF", v="#4F6B4A", V="#354A33")
 
 
-def outline(rng: random.Random) -> Grid:
+def loose(seen: Grid, x: int, y: int, size: int, more: int) -> None:
+    """A loose square block, with up to two others stuck to it: one on the right and one below."""
+    seen.rect(x, y, size, size, "seen")
+    if more:
+        seen.rect(x + size, y + 1, size, size, "seen")
+    if more > 1:
+        seen.rect(x + 1, y + size, size, size, "seen")
+
+
+def outline(rng: random.Random, depth: int) -> Grid:
     """What can be seen: the whole strip, and on top of it blocks with a ragged right side and a few loose ones."""
     seen = Grid().rect(0, STRIP, stone.WIDTH, HEIGHT - STRIP, "seen")
     for row, end in enumerate((144, 154, 164)):
@@ -40,7 +51,7 @@ def outline(rng: random.Random) -> Grid:
         seen.rect(0, y, end, TILE, "seen")
         seen.rect(end, y + rng.randrange(1, 4), rng.randrange(2, 5), 5, "seen")
         size = rng.randrange(2, 5)
-        seen.rect(end + rng.randrange(8, 14), y + rng.randrange(1, 6), size, size, "seen")
+        loose(seen, end + rng.randrange(8, 14), y + rng.randrange(1, 6), size, (2, depth // 10 % 2, 1)[row])
     right, bottom = stone.WIDTH - 1, HEIGHT - 1
     for x, y in ((0, 0), (1, 0), (0, 1)):  # the same corners as the other images
         del seen.pixels[(x, y)], seen.pixels[(x, bottom - y)], seen.pixels[(right - x, STRIP + y)], seen.pixels[(right - x, bottom - y)]
@@ -59,8 +70,8 @@ def stepped_outline() -> Grid:
         w, high, low = 2 + i % 3, min(before, after), max(before, after)
         left = x - w if edge is BOTTOM and after > before else x
         seen.rect(left, high + EXTRA + (edge is TOP), w, low - high - 1, "seen")
-    for x, y, size in CRUMBS:
-        seen.rect(x, y + EXTRA, size, size, "seen")
+    for x, y, size, more in CRUMBS:
+        loose(seen, x, y + EXTRA, size, more)
     return seen
 
 
@@ -133,7 +144,7 @@ def draw(depth: int) -> str:
     stepped = depth == STEPPED
     extra = EXTRA if stepped else 0
     top_edge, bottom_edge, reach = -extra, HEIGHT + extra, 226 if stepped else 180  # reach: how far the hallway goes on
-    seen = stepped_outline() if stepped else outline(rng)
+    seen = stepped_outline() if stepped else outline(rng, depth)
     g = stone.bricks(Grid(), 0, top_edge, stone.WIDTH if stepped else reach, STRIP + extra, rng, TILE)
     for (x, y), colour in strip(depth).pixels.items():
         g.put(x, STRIP + y, colour)

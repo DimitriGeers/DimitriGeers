@@ -6,7 +6,7 @@
 
 By day I help teams deliver. By night I write code, automate things and play games. This page goes down in that order, so mind your head.
 
-<img src="./assets/shaft-40.svg?v=f5372f925372" alt="" width="100%">
+<img src="./assets/shaft-40.svg?v=fe523adb56ec" alt="" width="100%">
 
 ## The Hold
 
@@ -22,7 +22,7 @@ I work where technology meets business, and I like it best when a plan turns int
 
 I never stop learning, whether that means a new technology or a better way to lead.
 
-<img src="./assets/shaft-120.svg?v=47fb44003c0d" alt="" width="100%">
+<img src="./assets/shaft-120.svg?v=bf9877da494a" alt="" width="100%">
 
 ## The Dig
 
@@ -67,7 +67,7 @@ I never stop learning, whether that means a new technology or a better way to le
   Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
 </details>
 
-<img src="./assets/shaft-250.svg?v=5376c449ab43" alt="" width="100%">
+<img src="./assets/shaft-250.svg?v=781ed2f6121e" alt="" width="100%">
 
 ## The Forge
 
@@ -81,7 +81,7 @@ When the professional helmet comes off, I light the forge.
 - **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
 - **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
 
-<img src="./assets/shaft-400.svg?v=d4372b57f6c2" alt="" width="100%">
+<img src="./assets/shaft-400.svg?v=9619ab8b9dea" alt="" width="100%">
 
 ## The Seam
 
@@ -93,7 +93,7 @@ My past year on GitHub, one step per week. Quiet weeks are plain rock. Busier we
 <p align="center"><sub>91 contributions in 11 of the last 52 weeks</sub></p>
 <!-- SEAM:SUMMARY:END -->
 
-<img src="./assets/shaft-600.svg?v=1887e07ccbfa" alt="" width="100%">
+<img src="./assets/shaft-600.svg?v=fa95cee10ac3" alt="" width="100%">
 
 ## The Lift
 
