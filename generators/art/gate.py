@@ -8,6 +8,7 @@ from generators.stone import Grid
 
 WIDTH, HEIGHT = stone.WIDTH, 150
 SNOWLINE, FLOOR, DEEP = 88, 100, 141  # where the snow starts, where the rock starts, the floor of the mine
+SHAFT = (30, 43)  # left and right side; the shafts further down the page use the same columns
 # Place of each lantern and the digs it needs: first the path to the gate, then down into the mine.
 LANTERNS = {(84, 70): 1, (155, 70): 5, (58, 70): 10, (181, 70): 25, (62, 119): 50, (104, 119): 100, (146, 119): 200, (188, 119): 400}
 CARVED = "#2B3564"
@@ -113,6 +114,13 @@ def pine(g: Grid, cx: int, base: int, h: int) -> None:
             g.rect(cx - half, y, half + 1, 1, "#D5DDF5")
 
 
+def ladder(g: Grid, top: int, bottom: int, first_rung: int) -> None:
+    x = SHAFT[0] + 2
+    g.rect(x, top, 1, bottom - top, stone.WOOD_LIGHT).rect(x + 8, top, 1, bottom - top, stone.WOOD)
+    for y in range(first_rung, bottom, 4):
+        g.rect(x + 1, y, 7, 1, stone.WOOD_LIGHT)
+
+
 def draw_mine(rng: random.Random) -> Grid:
     g = stone.bricks(Grid(), 0, FLOOR, WIDTH, HEIGHT - FLOOR, rng)
     for x in range(WIDTH):  # snow and frozen earth on top of the rock
@@ -123,13 +131,13 @@ def draw_mine(rng: random.Random) -> Grid:
         g.rect(x, roof, 1, DEEP - roof, stone.HOLE).put(x, roof - 1, stone.EDGE)
     g.rect(30, SNOWLINE + 6, 13, 30, stone.HOLE).rect(29, FLOOR, 1, 17, stone.EDGE).rect(43, FLOOR, 1, 17, stone.EDGE)
     g.rect(28, SNOWLINE + 5, 17, 2, stone.WOOD_LIGHT).rect(28, SNOWLINE + 7, 2, 5, stone.WOOD).rect(43, SNOWLINE + 7, 2, 5, stone.WOOD_DARK)
-    g.rect(32, SNOWLINE + 1, 1, DEEP - SNOWLINE - 1, stone.WOOD_LIGHT).rect(40, SNOWLINE + 1, 1, DEEP - SNOWLINE - 1, stone.WOOD)
-    for y in range(SNOWLINE + 3, DEEP, 4):
-        g.rect(33, y, 7, 1, stone.WOOD_LIGHT)
     # Timber, floor and rails.
     for x in (50, 92, 134, 176):
         g.rect(x, 120, 3, DEEP - 120, stone.WOOD).rect(x + 2, 120, 1, DEEP - 120, stone.WOOD_DARK).rect(x - 4, 118, 11, 2, stone.WOOD_LIGHT)
     g.rect(22, DEEP, 192, 1, stone.STONE_LIGHT)
+    # The shaft goes on through the floor, to the rest of the page.
+    g.rect(30, DEEP, 13, HEIGHT - DEEP, stone.HOLE).rect(29, DEEP, 1, HEIGHT - DEEP, stone.EDGE).rect(43, DEEP, 1, HEIGHT - DEEP, stone.EDGE)
+    ladder(g, SNOWLINE + 1, HEIGHT, SNOWLINE + 3)
     for x in range(56, 176, 6):
         g.rect(x, DEEP - 1, 3, 1, stone.WOOD)
     g.rect(54, DEEP - 2, 122, 1, stone.STEEL_DARK)
@@ -144,7 +152,7 @@ def draw_mine(rng: random.Random) -> Grid:
     for i, sign in enumerate("UUDDLRLRBA"):
         g.sprite(64 + i * 11, 144, CARVINGS[sign], {"#": CARVED})
     # Somebody dropped a paper hat behind the ladder. Do not ask what it is worth.
-    return g.sprite(23, DEEP - 7, PAPER_HAT, dict(l="#9CC8FF", b="#3F86F0", d="#2459B8"))
+    return g.sprite(21, DEEP - 7, PAPER_HAT, dict(l="#9CC8FF", b="#3F86F0", d="#2459B8"))
 
 
 def draw_cart() -> Grid:

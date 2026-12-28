@@ -135,9 +135,13 @@ class Grid:
 
     def svg(self, css_class: str = "", style: str = "") -> str:
         paths = "".join(
-            f'<path fill="{colour}" d="' + "".join(f"M{x} {y}h{w}v{h}h-{w}z" for x, y, w, h in boxes) + '"/>'
+            f'<path fill="{colour}" d="{outline(boxes)}"/>'
             for colour, boxes in self.rects().items())
         return group(paths, css_class, style)
+
+
+def outline(boxes: list) -> str:
+    return "".join(f"M{x} {y}h{w}v{h}h-{w}z" for x, y, w, h in boxes)
 
 
 def group(content: str, css_class: str = "", style: str = "") -> str:
@@ -198,14 +202,19 @@ CSS = """svg{shape-rendering:crispEdges}
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
-def picture(width: int, height: int, content: str, label: str, css: str = "") -> str:
-    """The finished image. Only the shared styles that it uses are included."""
+def picture(width: int, height: int, content: str, label: str, css: str = "", seen: Grid | None = None) -> str:
+    """The finished image. Only the shared styles that it uses are included.
+
+    With seen, only the pixels in that grid show and the rest of the image is see-through.
+    """
+    shape = (outline([box for boxes in seen.rects().values() for box in boxes]) if seen else
+             f"M2 0H{width - 2}V1H{width - 1}V2H{width}V{height - 2}H{width - 1}V{height - 1}H{width - 2}V{height}"
+             f"H2V{height - 1}H1V{height - 2}H0V2H1V1H2z")
     shared = "".join(line for line in CSS.splitlines()
                      if not line.startswith(".") or f'class="{line[1:line.index("{")]}"' in content)
     safe = html.escape(label, quote=True)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * SCALE}" height="{height * SCALE}" viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="{safe}"><title>{safe}</title><style>{shared}{css}{STILL}</style>'
-        f'<clipPath id="corners"><path d="M2 0H{width - 2}V1H{width - 1}V2H{width}V{height - 2}H{width - 1}V{height - 1}H{width - 2}V{height}'
-        f'H2V{height - 1}H1V{height - 2}H0V2H1V1H2z"/></clipPath><g clip-path="url(#corners)">'
+        f'<clipPath id="corners"><path d="{shape}"/></clipPath><g clip-path="url(#corners)">'
         f'<path fill="{NIGHT}" d="M0 0h{width}v{height}h-{width}z"/>{content}</g></svg>\n')

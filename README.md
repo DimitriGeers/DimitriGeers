@@ -1,4 +1,4 @@
-<img src="./assets/gate.svg?v=0707418ecf66" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
+<img src="./assets/gate.svg?v=8f78ee63435c" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
 
 <p align="center"><sub>The lanterns light up as more people dig, first at the gate and then down in the mine. <a href="#the-dig">The dig is further down</a>, and there is a pick waiting for you.</sub></p>
 
@@ -6,7 +6,7 @@
 
 By day I help teams deliver. By night I write code, automate things and play games. This page goes down in that order, so mind your head.
 
-<img src="./assets/shaft-40.svg?v=639b40e8d621" alt="" width="100%">
+<img src="./assets/shaft-40.svg?v=f5372f925372" alt="" width="100%">
 
 ## The Hold
 
@@ -22,7 +22,7 @@ I work where technology meets business, and I like it best when a plan turns int
 
 I never stop learning, whether that means a new technology or a better way to lead.
 
-<img src="./assets/shaft-120.svg?v=342f4b05cdfb" alt="" width="100%">
+<img src="./assets/shaft-120.svg?v=af087dc738c0" alt="" width="100%">
 
 ## The Dig
 
@@ -67,7 +67,7 @@ I never stop learning, whether that means a new technology or a better way to le
   Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
 </details>
 
-<img src="./assets/shaft-250.svg?v=eecd05d7eb0b" alt="" width="100%">
+<img src="./assets/shaft-250.svg?v=5376c449ab43" alt="" width="100%">
 
 ## The Forge
 
@@ -81,7 +81,7 @@ When the professional helmet comes off, I light the forge.
 - **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
 - **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
 
-<img src="./assets/shaft-400.svg?v=77e1625dd250" alt="" width="100%">
+<img src="./assets/shaft-400.svg?v=d4372b57f6c2" alt="" width="100%">
 
 ## The Seam
 
@@ -93,7 +93,7 @@ My past year on GitHub, one step per week. Quiet weeks are plain rock. Busier we
 <p align="center"><sub>91 contributions in 11 of the last 52 weeks</sub></p>
 <!-- SEAM:SUMMARY:END -->
 
-<img src="./assets/shaft-600.svg?v=63acdd311232" alt="" width="100%">
+<img src="./assets/shaft-600.svg?v=1887e07ccbfa" alt="" width="100%">
 
 ## The Lift
 
