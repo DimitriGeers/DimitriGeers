@@ -110,5 +110,6 @@ I'm always open to new ideas, a good exchange of insights, or just a chat about 
 <br>
 
 <p align="center">
-  <sub>Created with 🧡 by <a href="https://github.com/MarieLynneBlock">Marie-Lynne Block</a> · © 2024-2026</sub>
+  <img src="./assets/chest.svg?v=74d329ab2563" alt="A dwarf opens a treasure chest and a gem in the shape of a heart rises out of it. Then he picks up a rubber duck and loses two levels" width="372"><br>
+  <sub>Created with <img src="./assets/heart.svg?v=486149b8d5f7" alt="love" width="18" align="absmiddle"> by <a href="https://github.com/MarieLynneBlock">Marie-Lynne Block</a> · <a href="https://themunchkinalgorithm.world">The Munchkin Algorithm</a> · © 2027</sub>
 </p>

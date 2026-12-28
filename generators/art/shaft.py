@@ -248,11 +248,11 @@ def ambush_css(walk: int, top: int, bottom: int) -> str:
             ".burst{opacity:0;animation:burst 16s steps(1) infinite}@keyframes burst{0%,55%{opacity:0}52.5%{opacity:1}}")
 
 
-def shown(name: str, *spans: tuple, still: int = 0) -> str:
+def shown(name: str, *spans: tuple, still: int = 0, seconds: int = 16) -> str:
     """The style of something that is only visible in these parts of the trip. Still: whether it shows without animation."""
     frames = "".join(f"{start:g}%{{opacity:1}}" + (f"{end:g}%{{opacity:0}}" if end < 100 else "") for start, end in spans)
     before = "0%{opacity:0}" if spans[0][0] else ""
-    return f".{name}{{opacity:{still};animation:{name} 16s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
+    return f".{name}{{opacity:{still};animation:{name} {seconds}s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
 
 
 def plus_one(i: int, x: int, when: float, colour: str = stone.TEAL_LIGHT) -> tuple[str, str]:

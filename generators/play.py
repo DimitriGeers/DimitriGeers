@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from generators import stone
-from generators.art import forge, gate, hold, lift, map as mine_map, seam as seam_art, shaft, signs
+from generators.art import forge, gate, heart, hold, lift, map as mine_map, seam as seam_art, shaft, signs
 from generators.mine import dig, seam, world
 
 README = stone.ROOT / "README.md"
@@ -36,6 +36,7 @@ def pictures(state: dict, history: list) -> dict[str, str]:
     """Every image on the page, by file name."""
     now = len(state["levels"])
     drawn = {"gate.svg": gate.draw(dig.total(state)), "hold.svg": hold.draw(), "forge.svg": forge.draw(), "lift.svg": lift.draw(),
+             "heart.svg": heart.draw(), "chest.svg": heart.scene(),
              "seam.svg": seam_art.draw(history), "map.svg": mine_map.draw(state, now)}
     drawn.update({f"shaft-{depth}.svg": shaft.draw(depth) for depth in DEPTHS})
     drawn.update({f"site-{i}.svg": signs.dig_site(i, world.label(tile)) for i, tile in enumerate(dig.sites(state), 1)})
