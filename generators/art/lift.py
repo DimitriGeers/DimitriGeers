@@ -53,8 +53,7 @@ def draw() -> str:
     for x, y, w in ((74, 50, 6), (79, 47, 5), (83, 50, 6), (152, 50, 6), (157, 48, 5)):
         g.nugget(x, y, w, 54 - y)
     for x, w, words in ((22, 60, "Game room"), (158, 64, "Raven post")):
-        g.rect(x, 5, w, 12, stone.WOOD_DARK).rect(x + 1, 6, w - 2, 10, stone.WOOD).text(x + w // 2, 8, words, stone.TEXT, 1, "middle")
-        g.rect(x + 6, 17, 1, 6, stone.STEEL_DARK).rect(x + w - 7, 17, 1, 6, stone.STEEL_DARK)
+        stone.sign(g, x, 5, w, words, 24)
     for x, y, ore in ((6, 9, stone.TEAL), (10, 34, stone.GOLD), (5, 44, stone.TEAL), (230, 12, stone.GOLD), (226, 38, stone.TEAL)):
         light, dark = (stone.TEAL_LIGHT, stone.TEAL_DARK) if ore == stone.TEAL else (stone.GOLD_LIGHT, stone.GOLD_DARK)
         g.nugget(x, y, 4, 3, (light, ore, dark))

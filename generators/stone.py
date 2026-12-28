@@ -179,6 +179,12 @@ def lantern(x: int, y: int, lit: bool = True, chain: int = 3) -> str:
     return light + g.svg()
 
 
+def sign(g: Grid, x: int, y: int, w: int, words: str, roof: int) -> Grid:
+    """A wooden sign for a room, on two chains that reach down to the roof of that room."""
+    g.rect(x, y, w, 12, WOOD_DARK).rect(x + 1, y + 1, w - 2, 10, WOOD).text(x + w // 2, y + 3, words, TEXT, 1, "middle")
+    return g.rect(x + 6, y + 12, 1, roof - y - 13, STEEL_DARK).rect(x + w - 7, y + 12, 1, roof - y - 13, STEEL_DARK)
+
+
 def twinkle(x: int, y: int, delay: float, colour: str = "#FFFFFF") -> str:
     return Grid().rect(x, y - 1, 1, 3, colour).rect(x - 1, y, 3, 1, colour).svg("twinkle", f"animation-delay:{delay:.1f}s")
 
