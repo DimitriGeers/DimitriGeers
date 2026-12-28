@@ -1,17 +1,32 @@
 """The way out: a dwarf waves from the lift, between the game room and the raven post."""
 
+from __future__ import annotations
+
 import random
 
 from generators import stone
 from generators.stone import Grid
 
 HEIGHT = 58
+SHAFT = (90, 150)  # the columns of the lift shaft; the strip at -600 m uses the same ones
+CAGE = (103, 137)  # and those of the cage in it
+ARRIVES = 10.2  # seconds: when the cage starts to leave the strip at -600 m, it comes in here. Both repeat every 16 seconds
 LABEL = ("A dwarf waves goodbye from a lift in a lantern-lit shaft. On the left is a game room, where a small dwarf plays "
          "at an arcade cabinet beside a table with two mugs. On the right is the raven post, with a raven on a full letter box")
 RAVEN = "..kkk... .kkwkyy. .kkkk... kkkkkk.. kKKkkk.. KKkkk... k..y.y..".split()
 RAVEN_COLOURS = dict(k="#4A5078", K="#2F3454", w="#FFFFFF", y=stone.GOLD)
 INVADER = "..#..#.. .######. ##.##.## ######## .#.##.#.".split()
 PAPER = "#E9D3A8"
+
+
+def draw_cage(top: int, floor: int, cable: int) -> Grid:
+    """The empty cage on its cable. Whoever is in it stands on the floor."""
+    left, right = CAGE
+    g = Grid().rect(119, top - cable, 2, cable, stone.STEEL_DARK).rect(left, top, right - left, 2, stone.STEEL)
+    g.rect(left, floor, right - left, 3, stone.WOOD_LIGHT).rect(left, floor + 2, right - left, 1, stone.WOOD_DARK)
+    for x in (left, right - 1):
+        g.rect(x, top + 2, 1, floor - top - 2, stone.STEEL_DARK)
+    return g
 
 
 def game_room(g: Grid) -> str:
@@ -58,19 +73,19 @@ def draw() -> str:
         light, dark = (stone.TEAL_LIGHT, stone.TEAL_DARK) if ore == stone.TEAL else (stone.GOLD_LIGHT, stone.GOLD_DARK)
         g.nugget(x, y, 4, 3, (light, ore, dark))
     rooms = game_room(g) + raven_post(g)
-    # The wheel that the lift hangs from.
-    wheel = Grid().rect(117, 0, 6, 8, stone.STEEL).rect(116, 1, 8, 6, stone.STEEL).rect(118, 1, 4, 6, stone.STEEL_DARK).rect(117, 2, 6, 4, stone.STEEL_DARK)
-    spokes = (Grid().rect(119, 1, 2, 6, stone.STEEL_LIGHT).rect(117, 3, 6, 2, stone.STEEL_LIGHT).svg("first")
-              + Grid().rect(118, 2, 1, 1, stone.STEEL_LIGHT).rect(121, 2, 1, 1, stone.STEEL_LIGHT).rect(118, 5, 1, 1, stone.STEEL_LIGHT)
-              .rect(121, 5, 1, 1, stone.STEEL_LIGHT).rect(119, 3, 2, 2, stone.STEEL_LIGHT).svg("second"))
-    lift = Grid().rect(119, -20, 2, 29, stone.STEEL_DARK).rect(103, 9, 34, 2, stone.STEEL).rect(103, 42, 34, 3, stone.WOOD_LIGHT)
-    lift.rect(103, 11, 1, 31, stone.STEEL_DARK).rect(136, 11, 1, 31, stone.STEEL_DARK).rect(103, 44, 34, 1, stone.WOOD_DARK)
+    lift = draw_cage(9, 42, 29)
     lift.dwarf(111, 23)
     skin, sleeve = stone.DWARF_COLOURS["S"], stone.DWARF_COLOURS["T"]
     lift.rect(125, 35, 2, 3, stone.HOLE)
     one = Grid().rect(126, 29, 2, 6, sleeve).rect(126, 26, 3, 3, skin)
     two = Grid().rect(126, 31, 2, 4, sleeve).rect(128, 29, 2, 3, sleeve).rect(130, 26, 3, 3, skin)
-    css = ".ride{animation:ride 8s steps(8) infinite alternate}@keyframes ride{to{transform:translate(0,8px)}}"
+    # The shaft is empty until he arrives. He stays to wave, and the lift is gone again before it comes up at -600 m.
+    # Without animation he is there at once.
+    above = 48  # high enough to be out of sight
+    css = (f".ride{{animation:ride 16s {ARRIVES}s infinite backwards}}@keyframes ride{{"
+           f"0%{{transform:translate(0,-{above}px);animation-timing-function:steps({above + 8})}}"
+           f"16%{{transform:translate(0,8px);animation-timing-function:steps(8)}}"
+           f"36%,48%{{transform:none;animation-timing-function:steps({above})}}60%,100%{{transform:translate(0,-{above}px)}}}}")
     ride = lift.svg() + one.svg("first") + two.svg("second")
-    return stone.picture(240, HEIGHT, g.svg() + rooms + stone.lantern(56, 26) + stone.lantern(190, 26) + stone.group(ride, "ride") + wheel.svg() + spokes
+    return stone.picture(240, HEIGHT, g.svg() + rooms + stone.lantern(56, 26) + stone.lantern(190, 26) + stone.group(ride, "ride")
                          + stone.twinkle(81, 48, .5) + stone.twinkle(159, 49, 1.9), LABEL, css)

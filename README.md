@@ -93,13 +93,13 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
   Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
 </details>
 
-<img src="./assets/shaft-600.svg?v=81149dd10f1d" alt="" width="100%">
+<img src="./assets/shaft-600.svg?v=3689dfc1917c" alt="" width="100%">
 
 ## The Lift
 
 I'm always open to new ideas, a good exchange of insights, or just a chat about tech or games.
 
-<img src="./assets/lift.svg?v=ed0feac2fc35" alt="A dwarf waves goodbye from a lift in a lantern-lit shaft, between a game room with an arcade cabinet and a raven post with a letter box" width="100%">
+<img src="./assets/lift.svg?v=9a0491fac83d" alt="A dwarf waves goodbye from a lift in a lantern-lit shaft, between a game room with an arcade cabinet and a raven post with a letter box" width="100%">
 
 <p align="center">
   <a href="https://github.com/DimitriGeers"><img src="./assets/to-github.svg?v=2c6c7ec9a27b" alt="GitHub" width="30%"></a>

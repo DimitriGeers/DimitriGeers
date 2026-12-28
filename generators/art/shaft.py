@@ -4,6 +4,7 @@ On top of the strip a piece of the floor above sticks out. The ladder of the ban
 a hallway leads to the shaft in the middle, which goes further down. The image is see-through where the rest would be.
 At -400 m the ladder comes from the seam, so there it is on the right and the piece above the strip is mirrored.
 At most depths the top right has crumbled away. The depths in SHAPES have an outline of their own and a longer hallway.
+At -600 m the lift of the last image takes over from the ladder and the bucket.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import random
 from typing import NamedTuple
 
 from generators import stone
-from generators.art import gate, map as mine_map
+from generators.art import gate, lift, map as mine_map
 from generators.mine import world
 from generators.stone import Grid
 
@@ -51,6 +52,14 @@ SHAPES = {
          (73, 52, 5, 1), (201, 56, 4, 1), (220, 42, 6, 2)),
         ((14, 30, gate.GEM), (71, 38, gate.GOLD), (78, 33, gate.COAL), (146, 53, gate.GOLD), (194, 41, gate.GEM), (47, -4, gate.COAL),
          (9, 49, gate.GOLD), (222, 45, gate.GEM)), 214),
+    # A tower around the wheel of the lift, a deep notch beside the shaft, and a right side that thins out to nothing.
+    600: Shape(
+        ((0, 15), (9, 5), (21, -12), (49, -5), (58, 3), (81, -12), (159, -6), (167, 1), (190, 5), (201, 14), (211, 22), (225, 27), (231, 31)),
+        ((0, 37), (7, 49), (18, 58), (39, 62), (50, 52), (59, 41), (77, 55), (84, 64), (156, 59), (174, 52), (205, 44), (215, 37), (229, 31)),
+        ((6, -4, 4, 1), (66, -7, 3, 1), (177, -7, 4, 2), (196, -3, 3, 0), (214, 8, 5, 1), (229, 15, 3, 0), (3, 56, 3, 0), (60, 51, 4, 2),
+         (69, 47, 2, 0), (187, 58, 3, 1), (214, 48, 5, 2), (229, 40, 4, 0)),
+        ((9, 33, gate.GOLD), (24, 50, gate.GEM), (36, 38, gate.COAL), (54, 32, gate.GOLD), (74, 44, gate.GEM), (12, 11, gate.GEM),
+         (72, 5, gate.COAL), (163, 52, gate.GOLD), (208, 34, gate.GEM), (180, 29, gate.COAL)), 198),
 }
 DUEL = 54  # where the dwarf is attacked at -250 m
 # At -400 m he comes from the right, picks up the gems and stops for the bat. The times are percentages of his trip.
@@ -62,8 +71,14 @@ CAVE = (140, 208)  # the columns of the dome at -250 m
 # The mushroom in it: the width of its cap, row by row.
 CAP = (8, 14, 20, 24, 28, 30, 30, 26)
 
-CHEST = 66  # at -600 m
 WALK = (22, 68)  # when he is in the hallway, in percent of a trip without a stop
+LIFT = 600  # the depth where he takes the lift
+CHEST = 66  # in that hallway
+WINCH_ROOM = -8  # its roof, above the shaft
+CAGE_TOP = 1  # of the lift when it waits at the hallway
+IN_CAGE = 116  # where he stands in it
+BOARD = (12, 50)  # when he is in the hallway there
+UP, DOWN = (24, 38), (52, 70)  # when the lift comes up empty, and when it takes him down; see also lift.ARRIVES
 AJAR = ".YYYYYY. YyyyyyyY GGGGGGGG .GGGGGG. WWWYYWWW WwwYYwwW WwwwwwwW .wwwwww.".split()
 OPEN = ".YYYYYY. YyyyyyyY YddddddY YdgGgddY YgGgGTtY WWWYYWWW WwwYYwwW WwwwwwwW .wwwwww.".split()
 CHEST_COLOURS = dict(Y=stone.GOLD, y=stone.GOLD_DARK, W=stone.WOOD_LIGHT, w=stone.WOOD, d=stone.WOOD_DARK, G=stone.GOLD_LIGHT, g=stone.GOLD,
@@ -176,7 +191,7 @@ def glimpse(g: Grid, depth: int) -> str:
     if depth == 400:  # a gem cave with its guard
         return raid()
     # The deepest hallway: a chest, see treasure(), and somebody in the dark who keeps an eye on it.
-    eyes = Grid().rect(140, 16, 2, 2, stone.HOT).rect(145, 16, 2, 2, stone.HOT)
+    eyes = Grid().rect(180, 16, 2, 2, stone.HOT).rect(185, 16, 2, 2, stone.HOT)
     return stone.glow(CHEST + 4, FLOOR - 3, (11, .10), (6, .12)) + eyes.svg("flicker")
 
 
@@ -256,7 +271,7 @@ def treasure() -> tuple[str, str]:
 
     def reaches(x: int) -> float:
         """When he gets to this column."""
-        return round(WALK[0] + (x - start_x) / (107 - start_x) * (WALK[1] - WALK[0]), 1)
+        return round(BOARD[0] + (x - start_x) / (IN_CAGE - start_x) * (BOARD[1] - BOARD[0]), 1)
 
     opens = reaches(CHEST - 9)
     wide = opens + 1
@@ -284,6 +299,39 @@ def treasure() -> tuple[str, str]:
         else:
             path += "100%{opacity:1;transform:none}"
         css += f".loot{i}{{animation:loot{i} 16s steps(1) infinite}}@keyframes loot{i}{{{path}}}"
+    return content, css
+
+
+def draw_wheel(y: int) -> tuple[Grid, Grid, Grid]:
+    """The wheel that the lift hangs from, and its spokes in two positions."""
+    wheel = Grid().rect(117, y, 6, 8, stone.STEEL).rect(116, y + 1, 8, 6, stone.STEEL)
+    wheel.rect(118, y + 1, 4, 6, stone.STEEL_DARK).rect(117, y + 2, 6, 4, stone.STEEL_DARK)
+    upright = Grid().rect(119, y + 1, 2, 6, stone.STEEL_LIGHT).rect(117, y + 3, 6, 2, stone.STEEL_LIGHT)
+    turned = Grid().rect(119, y + 3, 2, 2, stone.STEEL_LIGHT)
+    for dx, dy in ((118, 2), (121, 2), (118, 5), (121, 5)):
+        turned.put(dx, y + dy, stone.STEEL_LIGHT)
+    return wheel, upright, turned
+
+
+def ride(bottom: int) -> tuple[str, str]:
+    """The lift at -600 m and its styles: it comes up empty, waits for him and takes him down, while he waves like in the last image.
+
+    Without animation he stands in the lift.
+    """
+    (left, right), y = lift.SHAFT, FLOOR - 10
+    down = bottom - CAGE_TOP + 1  # until the cage is out of sight
+    skin, sleeve = stone.DWARF_COLOURS["S"], stone.DWARF_COLOURS["T"]
+    rider = Grid().sprite(IN_CAGE, y, stone.SMALL_DWARF, stone.DWARF_COLOURS).svg()
+    rider += Grid().rect(IN_CAGE + 8, y + 4, 1, 3, sleeve).rect(IN_CAGE + 8, y + 2, 2, 2, skin).svg("first")
+    rider += Grid().rect(IN_CAGE + 8, y + 5, 1, 2, sleeve).rect(IN_CAGE + 9, y + 3, 2, 2, skin).svg("second")
+    cage = stone.group(lift.draw_cage(CAGE_TOP, FLOOR, down + 10).svg() + stone.group(rider, "rider"), "ride")
+    wheel, upright, turned = draw_wheel(WINCH_ROOM)
+    spokes = stone.group(upright.svg(), "parked") + stone.group(upright.svg("first") + turned.svg("second"), "turning")
+    content = (f'<clipPath id="lift"><path d="M{left} {WINCH_ROOM + 4}H{right}V{bottom}H{left}z"/></clipPath>'
+               f'<g clip-path="url(#lift)">{cage}</g>' + wheel.svg() + spokes)
+    css = (f".ride{{animation:ride 16s infinite}}@keyframes ride{{0%,{UP[0]}%{{transform:translate(0,{down}px);animation-timing-function:steps({down})}}"
+           f"{UP[1]}%,{DOWN[0]}%{{transform:none;animation-timing-function:steps({down})}}{DOWN[1]}%,100%{{transform:translate(0,{down}px)}}}}")
+    css += shown("rider", (BOARD[1], 100), still=1) + shown("turning", UP, DOWN) + shown("parked", (0, UP[0]), (UP[1], DOWN[0]), (DOWN[1], 100), still=1)
     return content, css
 
 
@@ -340,11 +388,11 @@ def raid_css(start_x: int, end_x: int, bottom: int) -> str:
 
 def strip(depth: int) -> Grid:
     """The full-width strip, with the middle shaft, the sign and the ore."""
-    height, (left, right) = HEIGHT - STRIP + (EXTRA if depth in SHAPES else 0), MIDDLE
+    height, (left, right) = HEIGHT - STRIP + (EXTRA if depth in SHAPES else 0), lift.SHAFT if depth == LIFT else MIDDLE
     g = stone.bricks(Grid(), 0, 0, stone.WIDTH, height, random.Random(f"shaft/{depth}"), TILE)
     g.rect(left, 0, right - left, height, stone.HOLE).rect(left - 1, 0, 1, height, stone.EDGE).rect(right, 0, 1, height, stone.EDGE)
-    g.rect(140, 5, 46, 12, stone.WOOD_DARK).rect(141, 6, 44, 10, stone.WOOD).rect(135, 10, 5, 2, stone.WOOD_DARK)
-    g.text(163, 8, f"-{depth} m", stone.TEXT, 1, "middle")
+    g.rect(right + 6, 5, 46, 12, stone.WOOD_DARK).rect(right + 7, 6, 44, 10, stone.WOOD).rect(right + 1, 10, 5, 2, stone.WOOD_DARK)
+    g.text(right + 29, 8, f"-{depth} m", stone.TEXT, 1, "middle")
     if depth in SHAPES:
         return g
     rng = random.Random(f"ore/{depth}")
@@ -359,32 +407,39 @@ def draw(depth: int) -> str:
     extra = EXTRA if shape else 0
     top_edge, bottom_edge, reach = -extra, HEIGHT + extra, shape.reach if shape else 180  # reach: how far the hallway goes on
     seen = own_outline(shape) if shape else outline(rng, depth)
-    mirrored = depth == MIRRORED
+    mirrored, by_lift = depth == MIRRORED, depth == LIFT
     entry, entry_end = (stone.WIDTH - FAR_RIGHT[1], stone.WIDTH - FAR_RIGHT[0]) if mirrored else (LEFT, RIGHT)  # as if it were on the left
     rock = stone.bricks(Grid(), stone.WIDTH - reach if mirrored else 0, top_edge, stone.WIDTH if shape else reach, STRIP + extra, rng, TILE)
     g = Grid()
     for (x, y), colour in strip(depth).pixels.items():
         rock.put(x, STRIP + y, colour)
     # The ladder from above, the hallway, and the opening of the middle shaft in its floor.
-    left, right = MIDDLE
+    left, right = lift.SHAFT if by_lift else MIDDLE
     g.rect(entry, top_edge, entry_end - entry, FLOOR + extra, stone.HOLE).rect(entry - 1, top_edge, 1, FLOOR + extra, stone.EDGE)
     g.rect(entry_end, top_edge, 1, ROOF + extra, stone.EDGE)
     for x in range(entry_end, reach):
         roof = ROOF - (x // 7 % 3 == 0)
         if depth == 250 and CAVE[0] < x < CAVE[1]:
             roof -= min(x - CAVE[0], CAVE[1] - x, 13)
+        if by_lift and left <= x < right:
+            roof = WINCH_ROOM
         g.rect(x, roof, 1, FLOOR - roof, stone.HOLE).put(x, roof - 1, stone.EDGE)
     g.rect(entry - 1, FLOOR, reach + 1 - entry, 1, stone.STONE_LIGHT)
     g.rect(left, FLOOR, right - left, STRIP - FLOOR, stone.HOLE)
     g.rect(left - 1, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE).rect(right, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE)
+    if by_lift:  # the walls of the winch room, and planks to the lift
+        for x in (left - 1, right):
+            g.rect(x, WINCH_ROOM - 1, 1, ROOF - WINCH_ROOM, stone.EDGE)
+        g.rect(left, FLOOR, lift.CAGE[0] - left, 1, stone.WOOD_LIGHT).rect(left, FLOOR + 1, lift.CAGE[0] - left, 1, stone.WOOD_DARK)
     for (x, y), colour in g.pixels.items():  # the middle shaft is in the exact middle, so it stays where it is
         rock.put(stone.WIDTH - 1 - x if mirrored else x, y, colour)
     g = rock
     gate.ladder(g, top_edge, FLOOR, top_edge + 1, (FAR_RIGHT[0] if mirrored else LEFT) + 2)
     top = FLOOR - 6  # the second ladder sticks out above the floor
-    g.rect(108, top, 1, bottom_edge - top, stone.WOOD).rect(114, top, 1, bottom_edge - top, stone.WOOD)
-    for y in range(top + 2, bottom_edge, 4):
-        g.rect(109, y, 5, 1, stone.WOOD_LIGHT)
+    if not by_lift:
+        g.rect(108, top, 1, bottom_edge - top, stone.WOOD).rect(114, top, 1, bottom_edge - top, stone.WOOD)
+        for y in range(top + 2, bottom_edge, 4):
+            g.rect(109, y, 5, 1, stone.WOOD_LIGHT)
     if shape:
         g.rect(reach, ROOF - 1, 1, FLOOR - ROOF + 2, stone.EDGE)  # the hallway ends here
         for x, y, ore in shape.ore:
@@ -409,7 +464,7 @@ def draw(depth: int) -> str:
     start_x = FAR_RIGHT[0] + 3 if mirrored else LEFT + 3
     back = Grid().sprite(start_x, -10, stone.SMALL_DWARF, {**stone.DWARF_COLOURS, **dict.fromkeys("SWEN", stone.EMBER)})
     front = Grid().sprite(start_x, -10, stone.SMALL_DWARF, stone.DWARF_COLOURS, flip=mirrored)
-    walk = 107 - start_x
+    walk = (IN_CAGE if by_lift else 107) - start_x
     start = f"translate(0,{top_edge}px)" if shape else "none"
     css = (f".bucket{{transform:translate(0,{STRIP}px);animation:bucket 8s steps(38) infinite}}@keyframes bucket{{"
            f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}")
@@ -417,6 +472,10 @@ def draw(depth: int) -> str:
         css += ambush_css(walk, top_edge, bottom_edge)
     elif mirrored:
         css = raid_css(start_x, start_x + walk, bottom_edge)  # no bucket here
+    elif by_lift:  # nor here: once he is in the lift, ride() takes over
+        css = (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
+               f"{BOARD[0]}%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({walk // 2})}}"
+               f"{BOARD[1]}%,100%{{transform:translate({walk}px,{FLOOR}px)}}}}" + shown("back", (0, BOARD[0])) + shown("front", BOARD))
     else:
         css += (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
                 f"{WALK[0]}%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({abs(walk) // 2})}}"
@@ -427,13 +486,16 @@ def draw(depth: int) -> str:
     hoist = f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
     if mirrored:  # the planks are in the way of a bucket
         below = hoist = ""
+    if by_lift:
+        below, (hoist, ride_css) = "", ride(bottom_edge)
+        css += ride_css
     content = (below + g.svg() + lively + dark + hoist
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
-    if depth == 600:
+    if by_lift:
         chest, chest_css = treasure()
         content, css = content + chest, css + chest_css
     if shape:  # the part above the usual top edge has negative rows
         content = f'<g transform="translate(0 {extra})">{content}</g>'
     return stone.picture(
         stone.WIDTH, HEIGHT + 2 * extra, content,
-        f"A ladder comes down into a hallway, and from there the shaft goes down to {depth} metres", css, seen)
+        f"A ladder comes down into a hallway, and from there {'a lift' if by_lift else 'the shaft'} goes down to {depth} metres", css, seen)
