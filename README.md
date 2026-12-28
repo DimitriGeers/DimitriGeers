@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/DimitriGeers/DimitriGeers/master/gifs/banner-dimitri-geers.gif" align="middle">
+  <img src="./assets/gate.svg?v=0707418ecf66" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
   <h1>Hello World!</h1>
 </div>
 
