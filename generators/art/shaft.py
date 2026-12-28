@@ -239,6 +239,16 @@ def shown(name: str, *spans: tuple, still: int = 0) -> str:
     return f".{name}{{opacity:{still};animation:{name} 16s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
 
 
+def plus_one(i: int, x: int, when: float, colour: str = stone.TEAL_LIGHT) -> tuple[str, str]:
+    """The +1 that floats up when he picks something up, and its style."""
+    g = Grid().rect(x, 6, 3, 1, colour).rect(x + 1, 5, 1, 3, colour)
+    g.rect(x + 5, 4, 1, 5, colour).put(x + 4, 5, colour).rect(x + 4, 8, 3, 1, colour)
+    return g.svg(f"plus{i}"), (
+        f".plus{i}{{opacity:0;animation:plus{i} 16s steps(1) infinite}}@keyframes plus{i}{{0%{{opacity:0}}"
+        + "".join(f"{when + step * .8:.1f}%{{opacity:1;transform:translate(0,{2 - step}px)}}" for step in range(5))
+        + f"{when + 5:.1f}%,100%{{opacity:0}}}}")
+
+
 def treasure() -> tuple[str, str]:
     """The chest at -600 m and its styles. It opens when the dwarf gets there, and stays open. He passes behind it, so it covers him."""
     start_x = LEFT + 3
@@ -270,9 +280,7 @@ def raid() -> str:
     rows, colours = mine_map.SPRITES[world.GEM]
     for i, x in enumerate(GEMS):
         gem = Grid().sprite(x, FLOOR - len(rows), rows, colours).svg() + stone.twinkle(x + 3, FLOOR - 4, .3 + i * .8)
-        plus = Grid().rect(x, 6, 3, 1, stone.TEAL_LIGHT).rect(x + 1, 5, 1, 3, stone.TEAL_LIGHT)
-        plus.rect(x + 5, 4, 1, 5, stone.TEAL_LIGHT).put(x + 4, 5, stone.TEAL_LIGHT).rect(x + 4, 8, 3, 1, stone.TEAL_LIGHT)
-        gems += stone.group(gem, f"gem{i}") + plus.svg(f"plus{i}")
+        gems += stone.group(gem, f"gem{i}") + plus_one(i, x, 0)[0]
     rows, colours = mine_map.SPRITES["bat"]
     bat = Grid().sprite(*BAT, rows, colours).svg("bob") + Grid().sprite(*BAT, rows, dict.fromkeys(colours, "#FFFFFF")).svg("hit")
     lifted, strike = swordsman(RAID)
@@ -313,9 +321,7 @@ def raid_css(start_x: int, end_x: int, bottom: int) -> str:
         at = x + 5  # his feet touch the gem
         when = leave + (start_x - at) / first * (meet - leave) if at >= RAID else go_on + (RAID - at) / second * (arrive - go_on)
         css += shown(f"gem{i}", (0, round(when, 1)), still=int(at < RAID))
-        css += (f".plus{i}{{opacity:0;animation:plus{i} 16s steps(1) infinite}}@keyframes plus{i}{{0%{{opacity:0}}"
-                + "".join(f"{when + step * .8:.1f}%{{opacity:1;transform:translate(0,{2 - step}px)}}" for step in range(5))
-                + f"{when + 5:.1f}%,100%{{opacity:0}}}}")
+        css += plus_one(i, x, when)[1]
     return css
 
 
