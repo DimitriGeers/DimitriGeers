@@ -99,7 +99,7 @@ My past year on GitHub, one step per week. Quiet weeks are plain rock. Busier we
 
 I'm always open to new ideas, a good exchange of insights, or just a chat about tech or games.
 
-<img src="./assets/lift.svg?v=87464616e2e9" alt="A dwarf waves goodbye from a lift in a lantern-lit shaft" width="100%">
+<img src="./assets/lift.svg?v=ed0feac2fc35" alt="A dwarf waves goodbye from a lift in a lantern-lit shaft, between a game room with an arcade cabinet and a raven post with a letter box" width="100%">
 
 <p align="center">
   <a href="https://github.com/DimitriGeers"><img src="./assets/to-github.svg?v=2c6c7ec9a27b" alt="GitHub" width="30%"></a>
