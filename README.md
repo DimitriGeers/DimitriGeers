@@ -12,7 +12,7 @@ By day I help teams deliver. By night I write code, automate things and play gam
 
 *By day: Service Delivery Manager, Analyst, Product Owner*
 
-<img src="./assets/hold.svg?v=77b9ac068550" alt="Three dwarven halls: in Delivery a dwarf sends off a loaded cart, in Analysis the dwarf studies a plan, in Product the dwarf stands beside a stack of numbered stones" width="100%">
+<img src="./assets/hold.svg?v=8fe016ff7a3e" alt="Three dwarven halls in a timbered gallery, joined to the mine by ladders: in Delivery a dwarf sends off a loaded cart, in Analysis a plan turns a maze of tunnels into tidy steps, in Product a rack has gems on shelf one, then gold, iron and coal" width="100%">
 
 I work where technology meets business, and I like it best when a plan turns into something people can use.
 
