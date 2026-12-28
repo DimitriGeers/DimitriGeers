@@ -36,8 +36,8 @@ def gallery() -> Grid:
     for x, start, end in ((101, 4, 105), (134, 134, 236), (175, 134, 236)):
         g.rect(x, ROOF, 3, FLOOR - ROOF, stone.WOOD).rect(x + 2, ROOF, 1, FLOOR - ROOF, stone.WOOD_DARK)
         g.rect(start, ROOF, end - start, 2, stone.WOOD_LIGHT)
-    for x, w, words in ((27, 54, "Delivery"), (137, 51, "Analysis"), (191, 47, "Product")):
-        stone.sign(g, x, 5, w, words, ROOF)
+    for x, words in ((31, "Delivery"), (138, "Analysis"), (192, "Product")):
+        stone.small_sign(g, x, 7, words, ROOF)
     g.rect(108, 0, 1, FLOOR, stone.WOOD).rect(114, 0, 1, FLOOR, stone.WOOD)
     for y in range(2, FLOOR, 4):
         g.rect(109, y, 5, 1, stone.WOOD_LIGHT)

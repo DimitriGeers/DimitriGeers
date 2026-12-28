@@ -34,6 +34,13 @@ FONT = {k: bytes.fromhex(v) for k, v in {
     "Y": "0708700807", "Z": "6151494543", "0": "3E5149453E", "1": "427F40", "2": "4261514946", "3": "2141454B31",
     "4": "1814127F10", "5": "2745454539", "6": "3C4A494930", "7": "0171090503", "8": "3649494936", "9": "064949291E",
     ":": "3636", ".": "6060", "-": "080808", "+": "08083E0808", "/": "2010080402", "'": "0503", " ": "000000"}.items()}
+# Slightly smaller letters, 6 high, for the signs in the hold. Only the letters that those need.
+SMALL_FONT = {k: v.split("/") for k, v in {
+    "A": ".##./#..#/#..#/####/#..#/#..#", "C": ".###/#.../#.../#.../#.../.###", "D": "###./#..#/#..#/#..#/#..#/###.",
+    "E": "####/#.../###./#.../#.../####", "I": "###/.#./.#./.#./.#./###", "L": "#.../#.../#.../#.../#.../####",
+    "N": "#..#/##.#/##.#/#.##/#.##/#..#", "O": ".##./#..#/#..#/#..#/#..#/.##.", "P": "###./#..#/#..#/###./#.../#...",
+    "R": "###./#..#/#..#/###./#.#./#..#", "S": ".###/#.../.##./...#/...#/###.", "T": "#####/..#../..#../..#../..#../..#..",
+    "U": "#..#/#..#/#..#/#..#/#..#/.##.", "V": "#...#/#...#/#...#/.#.#./.#.#./..#..", "Y": "#...#/#...#/.#.#./..#../..#../..#.."}.items()}
 RUNES = {k: v.split("/") for k, v in {
     "D": "1000001/1100011/1010101/1001001/1010101/1100011/1000001", "I": "1/1/1/1/1/1/1",
     "M": "1000001/1100011/1010101/1001001/1010101/1000001/1000001", "T": "00100/01110/10101/00100/00100/00100/00100",
@@ -183,6 +190,18 @@ def sign(g: Grid, x: int, y: int, w: int, words: str, roof: int) -> Grid:
     """A wooden sign for a room, on two chains that reach down to the roof of that room."""
     g.rect(x, y, w, 12, WOOD_DARK).rect(x + 1, y + 1, w - 2, 10, WOOD).text(x + w // 2, y + 3, words, TEXT, 1, "middle")
     return g.rect(x + 6, y + 12, 1, roof - y - 13, STEEL_DARK).rect(x + w - 7, y + 12, 1, roof - y - 13, STEEL_DARK)
+
+
+def small_sign(g: Grid, x: int, y: int, words: str, roof: int) -> Grid:
+    """The same sign in a smaller size. The board is as wide as its words need."""
+    letters = [SMALL_FONT[letter] for letter in words.upper()]
+    w = sum(len(rows[0]) + 1 for rows in letters) + 5
+    g.rect(x, y, w, 10, WOOD_DARK).rect(x + 1, y + 1, w - 2, 8, WOOD)
+    at = x + 3
+    for rows in letters:
+        g.sprite(at, y + 2, rows, {"#": TEXT})
+        at += len(rows[0]) + 1
+    return g.rect(x + 6, y + 10, 1, roof - y - 11, STEEL_DARK).rect(x + w - 7, y + 10, 1, roof - y - 11, STEEL_DARK)
 
 
 def twinkle(x: int, y: int, delay: float, colour: str = "#FFFFFF") -> str:
