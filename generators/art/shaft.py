@@ -47,6 +47,7 @@ SHAPES = {
         ((14, 30, gate.GEM), (71, 38, gate.GOLD), (78, 33, gate.COAL), (146, 53, gate.GOLD), (194, 41, gate.GEM), (47, -4, gate.COAL),
          (9, 49, gate.GOLD), (222, 45, gate.GEM)), 214),
 }
+DUEL = 54  # where the dwarf is attacked at -250 m
 CAVE = (140, 208)  # the columns of the dome at -250 m
 # The mushroom in it: the width of its cap, row by row.
 CAP = (8, 14, 20, 24, 28, 30, 30, 26)
@@ -55,6 +56,22 @@ CAP = (8, 14, 20, 24, 28, 30, 30, 26)
 KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkkkkkkk.. .kwwkkk... ..vvvvv..k "
           ".kvvvvvkk. ..vVVVv... ..kk.kk...").split()
 KOBOLD_COLOURS = dict(c="#FFF7D6", k="#A9784F", K="#7A5236", e=stone.GOLD_LIGHT, n="#3B2618", w="#FFFFFF", v="#4F6B4A", V="#354A33")
+
+# A crawler of living rock, with crystals on its back. Every dwarf knows what to do: rock and stone!
+CRAWLER = """
+....c....c...
+.c.cC..c.cC..
+cC.cCTcCTcCT.
+.LLLLLLLLLLk.
+LkkkkKkkkkkkK
+keekkKKkkKkkK
+keekkkkkkKKkK
+kkKKkkKkkkkK.
+.KKK.KKK.KKK.
+.KK..KK..KK..
+""".split()
+CRAWLER_COLOURS = dict(k=stone.STEEL_DARK, K=stone.STONE_LIGHT, L=stone.STEEL, e=stone.LAVA, c=stone.TEAL_LIGHT, C=stone.TEAL, T=stone.TEAL_DARK)
+
 
 def loose(seen: Grid, x: int, y: int, size: int, more: int) -> None:
     """A loose square block, with up to two others stuck to it: one on the right and one below."""
@@ -133,7 +150,7 @@ def glimpse(g: Grid, depth: int) -> str:
             g.rect(x, y, w, h, stone.TEAL_LIGHT)
         spores = "".join(stone.twinkle(x, y, delay, stone.TEAL_LIGHT) for x, y, delay in ((162, 12, .4), (189, 13, 1.7), (183, 18, 2.8), (154, 5, 2.2)))
         return (stone.glow(175, 6, (24, .07), (17, .09), colour=stone.TEAL)
-                + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores)
+                + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores + ambush())
     if depth == 400:  # a gem cave with its guard
         for x in (50, 70, 88, 96):
             put(world.GEM, x)
@@ -152,6 +169,43 @@ def kobold(x: int) -> str:
     flames = (Grid().put(x + 4, top - 1, stone.HOT).put(x + 4, top - 2, stone.LAVA).svg("first")
               + Grid().put(x + 4, top - 1, stone.HOT).put(x + 5, top - 2, stone.LAVA).svg("second"))
     return stone.glow(x + 4, top, (12, .10), (7, .16)) + Grid().sprite(x, top, KOBOLD, KOBOLD_COLOURS).svg() + flames
+
+
+def ambush() -> str:
+    """The dwarf from the ladder meets a crawler: it drops from the roof, he lifts his sword and strikes until it is gone."""
+    x, y, bug = DUEL, FLOOR - 10, FLOOR - len(CRAWLER)
+    skin, sleeve = stone.DWARF_COLOURS["S"], stone.DWARF_COLOURS["T"]
+    lifted = Grid().sprite(x, y, stone.SMALL_DWARF, stone.DWARF_COLOURS).sprite(x + 18, bug, CRAWLER, CRAWLER_COLOURS)
+    lifted.rect(x + 7, y + 4, 1, 3, sleeve).rect(x + 8, y + 4, 3, 2, skin)
+    lifted.rect(x + 9, y + 3, 4, 1, stone.GOLD).rect(x + 10, y - 4, 1, 7, stone.STEEL_LIGHT).rect(x + 11, y - 3, 1, 6, stone.STEEL)
+    strike = Grid().sprite(x + 1, y, stone.SMALL_DWARF, stone.DWARF_COLOURS).sprite(x + 19, bug, CRAWLER, CRAWLER_COLOURS)
+    strike.rect(x + 8, y + 5, 3, 2, skin).rect(x + 11, y + 4, 1, 4, stone.GOLD)
+    strike.rect(x + 12, y + 5, 9, 1, stone.STEEL_LIGHT).rect(x + 12, y + 6, 8, 1, stone.STEEL)
+    for dx, dy in ((21, 1), (19, 2), (17, 0), (18, 8), (23, -1)):
+        strike.put(x + dx, y + dy, stone.HOT)
+    light = stone.glow(x + 25, bug + 3, (10, .08), (6, .12), colour=stone.TEAL)
+    burst = Grid()
+    for dx, dy, size in ((20, 5, 2), (24, 1, 3), (27, 6, 3), (31, 2, 2), (33, 7, 2), (22, 9, 1), (29, -1, 1), (36, 4, 1)):
+        burst.rect(x + dx, y + dy, size, size, {1: stone.TEAL_LIGHT, 2: stone.TEAL, 3: stone.STEEL_DARK}[size])
+    dropping = Grid().sprite(x + 18, bug, CRAWLER, CRAWLER_COLOURS).svg("drop")
+    return (f'<clipPath id="hall"><path d="M{RIGHT + 1} {ROOF}H{MIDDLE[0]}V{FLOOR}H{RIGHT + 1}z"/></clipPath><g clip-path="url(#hall)">{dropping}</g>'
+            + stone.group(light + lifted.svg("first") + strike.svg("second"), "duel") + burst.svg("burst"))
+
+
+def ambush_css(walk: int, top: int, bottom: int) -> str:
+    """The same trip as in the other strips, with a stop for the fight. The blows take 1.2 seconds, so the fight lasts three of them."""
+    here = DUEL - LEFT - 3
+    return (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:translate(0,{top}px);animation-timing-function:steps(18)}}"
+            f"17%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({here // 2})}}"
+            f"30%,52.5%{{transform:translate({here}px,{FLOOR}px);animation-timing-function:steps({(walk - here) // 2})}}"
+            f"82%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom + 10 - FLOOR) // 2})}}"
+            f"100%{{transform:translate({walk}px,{bottom + 10}px)}}}}"
+            ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,82%{opacity:1}17%{opacity:0}}"
+            ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,30%,82%{opacity:0}17%,52.5%{opacity:1}}"
+            ".drop{opacity:0;animation:drop 16s infinite}@keyframes drop{0%,24%{opacity:1;transform:translate(0,-16px);animation-timing-function:steps(8)}"
+            "27%{opacity:1;transform:none;animation-timing-function:steps(1)}30%,100%{opacity:0;transform:none}}"
+            ".duel{animation:duel 16s steps(1) infinite}@keyframes duel{0%,52.5%{opacity:0}30%{opacity:1}}"
+            ".burst{opacity:0;animation:burst 16s steps(1) infinite}@keyframes burst{0%,55%{opacity:0}52.5%{opacity:1}}")
 
 
 def strip(depth: int) -> Grid:
@@ -216,13 +270,16 @@ def draw(depth: int) -> str:
     walk = 107 - LEFT - 3
     start = f"translate(0,{top_edge}px)" if shape else "none"
     css = (f".bucket{{transform:translate(0,{STRIP}px);animation:bucket 8s steps(38) infinite}}@keyframes bucket{{"
-           f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}"
-           f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
-           f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({walk // 2})}}"
-           f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
-           f"100%{{transform:translate({walk}px,{bottom_edge + 10}px)}}}}"
-           ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,68%{opacity:1}22%{opacity:0}}"
-           ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
+           f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}")
+    if depth == 250:
+        css += ambush_css(walk, top_edge, bottom_edge)
+    else:
+        css += (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
+                f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({walk // 2})}}"
+                f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
+                f"100%{{transform:translate({walk}px,{bottom_edge + 10}px)}}}}"
+                ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,68%{opacity:1}22%{opacity:0}}"
+                ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
     content = (below + g.svg() + lively + dark + f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
     if shape:  # the part above the usual top edge has negative rows

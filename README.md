@@ -36,7 +36,7 @@ When the professional helmet comes off, I light the forge.
 - **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
 - **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
 
-<img src="./assets/shaft-250.svg?v=f3b838450f0e" alt="" width="100%">
+<img src="./assets/shaft-250.svg?v=1095ef36ba63" alt="" width="100%">
 
 ## The Seam
 
