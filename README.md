@@ -48,7 +48,7 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
 <p align="center"><sub>259 contributions since 2017</sub></p>
 <!-- SEAM:SUMMARY:END -->
 
-<img src="./assets/shaft-400.svg?v=311bc8fea714" alt="" width="100%">
+<img src="./assets/shaft-400.svg?v=394e901ac42a" alt="" width="100%">
 
 ## The Dig
 

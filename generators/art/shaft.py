@@ -53,6 +53,11 @@ SHAPES = {
          (9, 49, gate.GOLD), (222, 45, gate.GEM)), 214),
 }
 DUEL = 54  # where the dwarf is attacked at -250 m
+# At -400 m he comes from the right, picks up the gems and stops for the bat. The times are percentages of his trip.
+GEMS, BAT = (182, 162, 144, 136), (151, ROOF + 1)
+RAID = 165  # where he stops, with the bat within reach of his sword
+RAID_WALKS = ((17, 37), (54, 73))  # from the ladder to the bat, and on to the next ladder
+BLOWS = ((40, 42), (45, 47), (50, 52.5))  # when the sword comes down; the last one finishes the bat
 CAVE = (140, 208)  # the columns of the dome at -250 m
 # The mushroom in it: the width of its cap, row by row.
 CAP = (8, 14, 20, 24, 28, 30, 30, 26)
@@ -159,11 +164,7 @@ def glimpse(g: Grid, depth: int) -> str:
         return (stone.glow(175, 6, (24, .07), (17, .09), colour=stone.TEAL)
                 + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores + ambush())
     if depth == 400:  # a gem cave with its guard
-        for x in (136, 144, 162, 182):
-            put(world.GEM, x)
-        rows, colours = mine_map.SPRITES["bat"]
-        return (Grid().sprite(151, ROOF + 1, rows, colours).svg("bob") + stone.twinkle(139, FLOOR - 4, .3)
-                + stone.twinkle(165, FLOOR - 4, 1.5) + stone.twinkle(185, FLOOR - 4, 2.6))
+        return raid()
     # The deepest hallway: a relic, and somebody in the dark who keeps an eye on it.
     put(world.RELIC, 66)
     eyes = Grid().rect(140, 16, 2, 2, stone.HOT).rect(145, 16, 2, 2, stone.HOT)
@@ -223,6 +224,67 @@ def ambush_css(walk: int, top: int, bottom: int) -> str:
             ".burst{opacity:0;animation:burst 16s steps(1) infinite}@keyframes burst{0%,55%{opacity:0}52.5%{opacity:1}}")
 
 
+def raid() -> str:
+    """The gem cave at -400 m: gems that he picks up on his way, and the bat that he has to beat in between."""
+    gems = ""
+    rows, colours = mine_map.SPRITES[world.GEM]
+    for i, x in enumerate(GEMS):
+        gem = Grid().sprite(x, FLOOR - len(rows), rows, colours).svg() + stone.twinkle(x + 3, FLOOR - 4, .3 + i * .8)
+        plus = Grid().rect(x, 6, 3, 1, stone.TEAL_LIGHT).rect(x + 1, 5, 1, 3, stone.TEAL_LIGHT)
+        plus.rect(x + 5, 4, 1, 5, stone.TEAL_LIGHT).put(x + 4, 5, stone.TEAL_LIGHT).rect(x + 4, 8, 3, 1, stone.TEAL_LIGHT)
+        gems += stone.group(gem, f"gem{i}") + plus.svg(f"plus{i}")
+    rows, colours = mine_map.SPRITES["bat"]
+    bat = Grid().sprite(*BAT, rows, colours).svg("bob") + Grid().sprite(*BAT, rows, dict.fromkeys(colours, "#FFFFFF")).svg("hit")
+    lifted, strike = swordsman(RAID)
+    for g in (lifted, strike):  # he comes from the right, so he looks to the left
+        g.pixels = {(2 * RAID + 7 - x, y): colour for (x, y), colour in g.pixels.items()}
+    for dx, dy in ((-1, 4), (3, 3), (5, 10), (-2, 9)):
+        strike.put(BAT[0] + dx, BAT[1] + dy, stone.HOT)
+    burst = Grid()
+    for dx, dy, size in ((-6, 4, 2), (-2, 1, 3), (1, 7, 3), (4, 3, 2), (-5, 9, 2), (6, 9, 1), (3, 0, 1), (-8, 7, 1)):
+        burst.rect(BAT[0] + dx, BAT[1] + dy, size, size, {1: stone.GOLD_LIGHT, 2: "#8E7CC3", 3: "#5B4B8A"}[size])
+    return gems + stone.group(bat, "bat") + lifted.svg("lifted") + strike.svg("strike") + burst.svg("burst")
+
+
+def raid_css(start_x: int, end_x: int, bottom: int) -> str:
+    """His trip through the gem cave. Without animation he stands in front of the bat, with the first two gems in his bag."""
+    (leave, meet), (go_on, arrive) = RAID_WALKS
+    first, second = start_x - RAID, RAID - end_x
+
+    def shown(name: str, *spans: tuple, still: int = 0) -> str:
+        """Only visible in these parts of the trip."""
+        frames = "".join(f"{start:g}%{{opacity:1}}" + (f"{end:g}%{{opacity:0}}" if end < 100 else "") for start, end in spans)
+        before = "0%{opacity:0}" if spans[0][0] else ""
+        return f".{name}{{opacity:{still};animation:{name} 16s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
+
+    css = (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:none;animation-timing-function:steps({FLOOR // 2})}}"
+           f"{leave}%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({first // 2})}}"
+           f"{meet}%,{go_on}%{{transform:translate({-first}px,{FLOOR}px);animation-timing-function:steps({second // 2})}}"
+           f"{arrive}%{{transform:translate({end_x - start_x}px,{FLOOR}px);animation-timing-function:steps({(bottom + 10 - FLOOR) // 2})}}"
+           f"100%{{transform:translate({end_x - start_x}px,{bottom + 10}px)}}}}")
+    done = BLOWS[-1][1]
+    css += shown("back", (0, leave), (arrive, 100), still=1) + shown("front", (leave, meet), (done, arrive))
+    # The sword is up between the blows.
+    css += shown("lifted", *zip((meet, *(end for _, end in BLOWS)), (start for start, _ in BLOWS)), still=1) + shown("strike", *BLOWS)
+    css += shown("hit", *((start, start + .8) for start, _ in BLOWS)) + shown("burst", (BLOWS[-1][0] + .8, done + 1))
+    # The bat dives at him before each blow, and is thrown back by it.
+    path = "0%{opacity:1;transform:none}"
+    for i, (start, _) in enumerate(BLOWS):
+        x, y = (-6, 1) if i else (0, 0)
+        path += "".join(f"{start - 2 + step * .5:g}%{{transform:translate({round(x * (1 - step / 4))}px,{round(y + (5 - y) * step / 4)}px)}}" for step in range(1, 5))
+        if i < len(BLOWS) - 1:
+            path += f"{start + .8:g}%{{transform:translate(-3px,3px)}}{start + 1.4:g}%{{transform:translate(-6px,1px)}}"
+    css += f".bat{{animation:bat 16s steps(1) infinite}}@keyframes bat{{{path}{BLOWS[-1][0] + .8:g}%,100%{{opacity:0;transform:translate(0,5px)}}}}"
+    for i, x in enumerate(GEMS):
+        at = x + 5  # his feet touch the gem
+        when = leave + (start_x - at) / first * (meet - leave) if at >= RAID else go_on + (RAID - at) / second * (arrive - go_on)
+        css += shown(f"gem{i}", (0, round(when, 1)), still=int(at < RAID))
+        css += (f".plus{i}{{opacity:0;animation:plus{i} 16s steps(1) infinite}}@keyframes plus{i}{{0%{{opacity:0}}"
+                + "".join(f"{when + step * .8:.1f}%{{opacity:1;transform:translate(0,{2 - step}px)}}" for step in range(5))
+                + f"{when + 5:.1f}%,100%{{opacity:0}}}}")
+    return css
+
+
 def strip(depth: int) -> Grid:
     """The full-width strip, with the middle shaft, the sign and the ore."""
     height, (left, right) = HEIGHT - STRIP + (EXTRA if depth in SHAPES else 0), MIDDLE
@@ -276,7 +338,7 @@ def draw(depth: int) -> str:
             g.nugget(x, y, 4, 3, ore)
     if mirrored:  # planks to the ladder, because he comes from the other side here
         g.rect(115, FLOOR, right - 115, 1, stone.WOOD_LIGHT).rect(115, FLOOR + 1, right - 115, 1, stone.WOOD_DARK)
-        g.nugget(188, 3, 4, 3, gate.GEM)
+        g.nugget(206, 3, 4, 3, gate.GEM)
     for y in () if shape or mirrored else (5, 18):
         g.nugget(rng.randrange(4, 22), y, 4, 3, rng.choice((gate.GOLD, gate.GEM, gate.COAL)))
     lively = glimpse(g, depth)
@@ -300,6 +362,8 @@ def draw(depth: int) -> str:
            f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}")
     if depth == 250:
         css += ambush_css(walk, top_edge, bottom_edge)
+    elif mirrored:
+        css = raid_css(start_x, start_x + walk, bottom_edge)  # no bucket here
     else:
         css += (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
                 f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({abs(walk) // 2})}}"
@@ -310,7 +374,6 @@ def draw(depth: int) -> str:
     hoist = f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
     if mirrored:  # the planks are in the way of a bucket
         below = hoist = ""
-        css = css[css.index(".trip"):]
     content = (below + g.svg() + lively + dark + hoist
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
     if shape:  # the part above the usual top edge has negative rows
