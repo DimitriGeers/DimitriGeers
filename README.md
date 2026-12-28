@@ -22,7 +22,7 @@ I work where technology meets business, and I like it best when a plan turns int
 
 I never stop learning, whether that means a new technology or a better way to lead.
 
-<img src="./assets/shaft-120.svg?v=af087dc738c0" alt="" width="100%">
+<img src="./assets/shaft-120.svg?v=47fb44003c0d" alt="" width="100%">
 
 ## The Dig
 

@@ -2,6 +2,8 @@
 
 On top of the strip a piece of the floor above sticks out. The ladder of the banner comes down into it on the left, and
 a hallway leads to the shaft in the middle, which goes further down. The image is see-through where the rest would be.
+At most depths the top right has crumbled away. At the depth STEPPED the left side sticks up, the right side hangs down and the
+hallway runs on to the right.
 """
 
 import random
@@ -16,6 +18,18 @@ STRIP = 30  # where the full-width strip starts, below the piece that sticks out
 ROOF, FLOOR = 10, 24  # of the hallway in that piece
 LEFT, RIGHT = gate.SHAFT  # the same columns as in the banner, so the two line up
 MIDDLE = (106, 134)  # the shaft that goes on down from the hallway, with room for a ladder and a bucket
+STEPPED, EXTRA = 120, 12  # this one is EXTRA higher on the left and EXTRA lower on the right
+# Its edges: from this column on, the rock starts or ends at this height.
+TOP = ((0, -12), (56, -8), (70, -4), (92, 0), (150, 3), (212, 5))
+BOTTOM = ((0, 35), (16, 40), (42, 45), (68, 51), (90, 57), (102, 64), (218, 60), (230, 54))
+CRUMBS = ((67, -12, 3), (82, -9, 2), (103, -5, 4), (163, -2, 2), (224, 0, 3), (5, 40, 4), (29, 46, 2), (54, 52, 4), (81, 58, 3), (235, 60, 2))
+STEPPED_ORE = ((8, 29, gate.GOLD), (50, 36, gate.GEM), (82, 44, gate.GOLD), (96, 30, gate.COAL), (148, 54, gate.GEM), (153, 56, gate.GEM),
+               (196, 50, gate.GOLD), (207, 34, gate.COAL), (226, 44, gate.GEM), (44, -6, gate.GOLD), (120, 3, gate.COAL))
+
+# He guards the gold, and you no take his candle.
+KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkkkkkkk.. .kwwkkk... ..vvvvv..k "
+          ".kvvvvvkk. ..vVVVv... ..kk.kk...").split()
+KOBOLD_COLOURS = dict(c="#FFF7D6", k="#A9784F", K="#7A5236", e=stone.GOLD_LIGHT, n="#3B2618", w="#FFFFFF", v="#4F6B4A", V="#354A33")
 
 
 def outline(rng: random.Random) -> Grid:
@@ -30,6 +44,23 @@ def outline(rng: random.Random) -> Grid:
     right, bottom = stone.WIDTH - 1, HEIGHT - 1
     for x, y in ((0, 0), (1, 0), (0, 1)):  # the same corners as the other images
         del seen.pixels[(x, y)], seen.pixels[(x, bottom - y)], seen.pixels[(right - x, STRIP + y)], seen.pixels[(right - x, bottom - y)]
+    return seen
+
+
+def stepped_outline() -> Grid:
+    """What can be seen at the depth STEPPED, counted from the top of the image."""
+    seen = Grid()
+    for x in range(stone.WIDTH):
+        top, bottom = (next(y for start, y in reversed(edge) if x >= start) for edge in (TOP, BOTTOM))
+        seen.rect(x, top + EXTRA, 1, bottom - top, "seen")
+    # Stubs that still hold on where the rock broke off.
+    for i, (edge, corner) in enumerate(((edge, corner) for edge in (TOP, BOTTOM) for corner in zip(edge, edge[1:]))):
+        (_, before), (x, after) = corner
+        w, high, low = 2 + i % 3, min(before, after), max(before, after)
+        left = x - w if edge is BOTTOM and after > before else x
+        seen.rect(left, high + EXTRA + (edge is TOP), w, low - high - 1, "seen")
+    for x, y, size in CRUMBS:
+        seen.rect(x, y + EXTRA, size, size, "seen")
     return seen
 
 
@@ -49,8 +80,14 @@ def glimpse(g: Grid, depth: int) -> str:
     if depth == 120:  # a colleague on the way to work
         put(world.COAL, 58)
         put(world.IRON, 70)
+        # Past the shaft: timber, and a heap of gold that nobody has fetched yet.
+        for x in (146, 190):
+            g.rect(x, ROOF, 3, FLOOR - ROOF, stone.WOOD).rect(x + 2, ROOF, 1, FLOOR - ROOF, stone.WOOD_DARK)
+        g.rect(142, ROOF, 55, 2, stone.WOOD_LIGHT)
+        for x, y in ((174, 21), (179, 21), (184, 21), (176, 18), (181, 18)):
+            g.nugget(x, y, 5, 3, gate.GOLD)
         worker = Grid().sprite(91, FLOOR - 10, stone.SMALL_DWARF, stone.DWARF_COLOURS)
-        return stone.lantern(49, ROOF, chain=2) + stone.lantern(83, ROOF, chain=2) + worker.svg("bob")
+        return stone.lantern(49, ROOF, chain=2) + stone.lantern(83, ROOF, chain=2) + stone.lantern(161, ROOF + 2, chain=1) + worker.svg("bob") + stone.twinkle(178, 19, 1.2)
     if depth == 250:  # damp and overgrown
         for x in (50, 74, 94):
             g.sprite(x, FLOOR - len(mine_map.MUSHROOMS), mine_map.MUSHROOMS, mine_map.MUSHROOM_COLOURS)
@@ -68,13 +105,23 @@ def glimpse(g: Grid, depth: int) -> str:
     return stone.glow(70, FLOOR - 3, (11, .10), (6, .12)) + stone.twinkle(71, FLOOR - 6, .8) + eyes.svg("flicker")
 
 
+def kobold(x: int) -> str:
+    """A kobold with a burning candle on its head."""
+    top = FLOOR - len(KOBOLD)
+    flames = (Grid().put(x + 4, top - 1, stone.HOT).put(x + 4, top - 2, stone.LAVA).svg("first")
+              + Grid().put(x + 4, top - 1, stone.HOT).put(x + 5, top - 2, stone.LAVA).svg("second"))
+    return stone.glow(x + 4, top, (12, .10), (7, .16)) + Grid().sprite(x, top, KOBOLD, KOBOLD_COLOURS).svg() + flames
+
+
 def strip(depth: int) -> Grid:
     """The full-width strip, with the middle shaft, the sign and the ore."""
-    height, (left, right) = HEIGHT - STRIP, MIDDLE
+    height, (left, right) = HEIGHT - STRIP + (EXTRA if depth == STEPPED else 0), MIDDLE
     g = stone.bricks(Grid(), 0, 0, stone.WIDTH, height, random.Random(f"shaft/{depth}"), TILE)
     g.rect(left, 0, right - left, height, stone.HOLE).rect(left - 1, 0, 1, height, stone.EDGE).rect(right, 0, 1, height, stone.EDGE)
     g.rect(140, 5, 46, 12, stone.WOOD_DARK).rect(141, 6, 44, 10, stone.WOOD).rect(135, 10, 5, 2, stone.WOOD_DARK)
     g.text(163, 8, f"-{depth} m", stone.TEXT, 1, "middle")
+    if depth == STEPPED:
+        return g
     rng = random.Random(f"ore/{depth}")
     for _ in range(5):
         g.nugget(rng.choice((rng.randrange(4, 96), rng.randrange(192, 232))), rng.randrange(2, 17), 4, 3, rng.choice((gate.GOLD, gate.GEM)))
@@ -83,46 +130,61 @@ def strip(depth: int) -> Grid:
 
 def draw(depth: int) -> str:
     rng = random.Random(f"piece/{depth}")
-    seen = outline(rng)
-    g = stone.bricks(Grid(), 0, 0, 180, STRIP, rng, TILE)
+    stepped = depth == STEPPED
+    extra = EXTRA if stepped else 0
+    top_edge, bottom_edge, reach = -extra, HEIGHT + extra, 226 if stepped else 180  # reach: how far the hallway goes on
+    seen = stepped_outline() if stepped else outline(rng)
+    g = stone.bricks(Grid(), 0, top_edge, stone.WIDTH if stepped else reach, STRIP + extra, rng, TILE)
     for (x, y), colour in strip(depth).pixels.items():
         g.put(x, STRIP + y, colour)
     # The ladder from above, the hallway, and the opening of the middle shaft in its floor.
     left, right = MIDDLE
-    g.rect(LEFT, 0, RIGHT - LEFT, FLOOR, stone.HOLE).rect(LEFT - 1, 0, 1, FLOOR, stone.EDGE).rect(RIGHT, 0, 1, ROOF, stone.EDGE)
-    for x in range(RIGHT, 180):
+    g.rect(LEFT, top_edge, RIGHT - LEFT, FLOOR + extra, stone.HOLE).rect(LEFT - 1, top_edge, 1, FLOOR + extra, stone.EDGE)
+    g.rect(RIGHT, top_edge, 1, ROOF + extra, stone.EDGE)
+    for x in range(RIGHT, reach):
         roof = ROOF - (x // 7 % 3 == 0)
         g.rect(x, roof, 1, FLOOR - roof, stone.HOLE).put(x, roof - 1, stone.EDGE)
-    g.rect(LEFT - 1, FLOOR, 181 - LEFT, 1, stone.STONE_LIGHT)
+    g.rect(LEFT - 1, FLOOR, reach + 1 - LEFT, 1, stone.STONE_LIGHT)
     g.rect(left, FLOOR, right - left, STRIP - FLOOR, stone.HOLE)
     g.rect(left - 1, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE).rect(right, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE)
-    gate.ladder(g, 0, FLOOR, 1)
+    gate.ladder(g, top_edge, FLOOR, top_edge + 1)
     top = FLOOR - 6  # the second ladder sticks out above the floor
-    g.rect(108, top, 1, HEIGHT - top, stone.WOOD).rect(114, top, 1, HEIGHT - top, stone.WOOD)
-    for y in range(top + 2, HEIGHT, 4):
+    g.rect(108, top, 1, bottom_edge - top, stone.WOOD).rect(114, top, 1, bottom_edge - top, stone.WOOD)
+    for y in range(top + 2, bottom_edge, 4):
         g.rect(109, y, 5, 1, stone.WOOD_LIGHT)
-    for y in (5, 18):
+    if stepped:
+        g.rect(reach, ROOF - 1, 1, FLOOR - ROOF + 2, stone.EDGE)  # the hallway ends here
+        for x, y, ore in STEPPED_ORE:
+            g.nugget(x, y, 4, 3, ore)
+    for y in () if stepped else (5, 18):
         g.nugget(rng.randrange(4, 22), y, 4, 3, rng.choice((gate.GOLD, gate.GEM, gate.COAL)))
     lively = glimpse(g, depth)
-    dark = "".join(f'<path fill="{stone.NIGHT}" opacity=".25" d="M{x} 0h{180 - x}v{STRIP}h-{180 - x}z"/>' for x in (138, 148))
+    if stepped:
+        dark = kobold(207)
+    else:
+        dark = "".join(f'<path fill="{stone.NIGHT}" opacity=".25" d="M{x} 0h{180 - x}v{STRIP}h-{180 - x}z"/>' for x in (138, 148))
     # The bucket hangs from a winch under the roof.
     winch = Grid().rect(119, ROOF, 11, 1, stone.WOOD_LIGHT).rect(122, ROOF + 1, 5, 3, stone.STEEL).rect(123, ROOF + 2, 3, 1, stone.STEEL_DARK)
-    bucket = Grid().rect(124, -40, 1, 40, stone.STEEL_DARK).rect(120, 0, 9, 1, stone.STEEL_LIGHT).rect(121, 1, 7, 6, stone.STEEL)
+    bucket = Grid().rect(124, -40 - extra, 1, 40 + extra, stone.STEEL_DARK).rect(120, 0, 9, 1, stone.STEEL_LIGHT).rect(121, 1, 7, 6, stone.STEEL)
     bucket.rect(121, 3, 7, 1, stone.STEEL_DARK)
-    below = f'<clipPath id="below"><path d="M{left} {ROOF + 4}H{right}V{HEIGHT}H{left}z"/></clipPath>'
+    below = f'<clipPath id="below"><path d="M{left} {ROOF + 4}H{right}V{bottom_edge}H{left}z"/></clipPath>'
     # A dwarf climbs down on the left, walks through the hallway and climbs down in the middle. On a ladder you see his back.
     back = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, {**stone.DWARF_COLOURS, **dict.fromkeys("SWEN", stone.EMBER)})
     front = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, stone.DWARF_COLOURS)
     walk = 107 - LEFT - 3
+    start = f"translate(0,{top_edge}px)" if stepped else "none"
     css = (f".bucket{{transform:translate(0,{STRIP}px);animation:bucket 8s steps(38) infinite}}@keyframes bucket{{"
-           f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{HEIGHT}px)}}}}"
-           f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:none;animation-timing-function:steps({FLOOR // 2})}}"
+           f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}"
+           f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
            f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({walk // 2})}}"
-           f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(HEIGHT + 10 - FLOOR) // 2})}}"
-           f"100%{{transform:translate({walk}px,{HEIGHT + 10}px)}}}}"
+           f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
+           f"100%{{transform:translate({walk}px,{bottom_edge + 10}px)}}}}"
            ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,68%{opacity:1}22%{opacity:0}}"
            ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
+    content = (below + g.svg() + lively + dark + f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
+               + stone.group(back.svg("back") + front.svg("front"), "trip"))
+    if stepped:  # the part above the usual top edge has negative rows
+        content = f'<g transform="translate(0 {extra})">{content}</g>'
     return stone.picture(
-        stone.WIDTH, HEIGHT, below + g.svg() + lively + dark + f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
-        + stone.group(back.svg("back") + front.svg("front"), "trip"),
+        stone.WIDTH, HEIGHT + 2 * extra, content,
         f"A ladder comes down into a hallway, and from there the shaft goes down to {depth} metres", css, seen)
