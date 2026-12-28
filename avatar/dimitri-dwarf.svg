@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 908" role="img" aria-label="Dimitri as a round, cheerful dwarf with a helmet, a quiff and a big braided beard">
+<defs>
+<linearGradient id="skin" x2="1"><stop stop-color="#F6A97F"/><stop offset=".6" stop-color="#F0B48A"/></linearGradient>
+<linearGradient id="earR" x2="1" y2="1"><stop stop-color="#8A5C97"/><stop offset="1" stop-color="#5E56B4"/></linearGradient>
+<linearGradient id="steel" x2="1"><stop stop-color="#A9B4CC"/><stop offset=".55" stop-color="#7480A3"/><stop offset="1" stop-color="#474C86"/></linearGradient>
+<linearGradient id="gold" x2="1"><stop stop-color="#FFC95C"/><stop offset=".6" stop-color="#EFA52C"/><stop offset="1" stop-color="#B06A22"/></linearGradient>
+<linearGradient id="nose" y2="1" x2=".3"><stop stop-color="#F7B08D"/><stop offset="1" stop-color="#B4535A"/></linearGradient>
+<clipPath id="dome"><path d="M196 306C190 150 306 64 454 64S718 150 712 306z"/></clipPath>
+<clipPath id="face"><ellipse cx="454" cy="436" rx="238" ry="190"/></clipPath>
+<clipPath id="beard"><path id="beardShape" d="M196 372C150 420 112 500 116 590C122 748 270 850 454 850S786 748 792 590C796 500 758 420 712 372C704 420 700 470 676 520C640 590 560 540 454 540S268 590 232 520C208 470 204 420 196 372z"/></clipPath>
+</defs>
+<rect width="908" height="908" fill="#02001C"/>
+<!-- shoulders: two low, round pauldrons -->
+<path d="M180 908V800H728V908z" fill="#0C0A30"/>
+<path d="M36 908C28 780 100 700 206 704C300 708 350 790 346 908z" fill="url(#steel)"/>
+<path d="M872 908C880 780 808 700 702 704C608 708 558 790 562 908z" fill="#474C86"/>
+<path d="M36 908C28 780 100 700 206 704" fill="none" stroke="#FBE6C8" stroke-width="13" stroke-linecap="round"/>
+<path d="M872 908C880 780 808 700 702 704" fill="none" stroke="#7A74D0" stroke-width="10" stroke-linecap="round"/>
+<path d="M82 908C82 818 128 764 210 762" fill="none" stroke="#FFC95C" stroke-width="16"/><path d="M826 908C826 818 780 764 698 762" fill="none" stroke="#B06A22" stroke-width="16"/>
+<!-- ears -->
+<circle cx="180" cy="428" r="62" fill="url(#skin)"/><circle cx="180" cy="432" r="36" fill="#B4535A"/><circle cx="190" cy="436" r="20" fill="#0A0418"/>
+<path d="M125 424A56 56 0 0 1 180 373" fill="none" stroke="#FBE6C8" stroke-width="8" stroke-linecap="round"/>
+<circle cx="728" cy="428" r="62" fill="url(#earR)"/><circle cx="728" cy="432" r="36" fill="#3B2A62"/>
+<!-- face, on a backing of hair so no gap shows beside the beard -->
+<ellipse cx="454" cy="460" rx="262" ry="190" fill="#E25F1E"/>
+<ellipse cx="454" cy="436" rx="238" ry="190" fill="url(#skin)"/>
+<g clip-path="url(#face)"><path d="M470 240H720V470C680 400 580 356 470 344z" fill="#5E56B4"/><path d="M200 240H720V322C560 342 360 330 200 346z" fill="#0A0418"/></g>
+<!-- beard: one big ball -->
+<use href="#beardShape" fill="#E25F1E"/>
+<g clip-path="url(#beard)">
+<path d="M712 360C730 520 720 700 560 860H820V360z" fill="#C94C18"/>
+<path d="M100 610C130 680 176 676 196 640C206 720 270 736 300 690C312 764 380 778 410 728C424 768 484 768 498 728C528 778 596 764 608 690C638 736 702 720 712 640C732 676 778 680 808 610V870H100z" fill="#BF4316"/>
+<path d="M712 640C732 676 778 680 808 610V870H560C660 820 708 740 712 640z" fill="#A83514"/>
+</g>
+<path d="M130 560C132 508 148 460 172 424" fill="none" stroke="#FFA25C" stroke-width="11" stroke-linecap="round"/>
+<!-- chubby cheeks -->
+<circle cx="286" cy="480" r="50" fill="#F08F6C" opacity=".65"/><circle cx="622" cy="480" r="50" fill="#E88C6E" opacity=".65"/>
+<ellipse cx="270" cy="462" rx="15" ry="9" fill="#FBE6C8" opacity=".7" transform="rotate(-30 270 462)"/>
+<!-- stubby side braids -->
+<g fill="#E25F1E"><ellipse cx="294" cy="778" rx="42" ry="38"/><path d="M262 838H326Q326 878 294 900Q262 878 262 838z"/></g>
+<path d="M264 768Q296 772 316 800" fill="none" stroke="#A83514" stroke-width="8" stroke-linecap="round"/>
+<rect x="254" y="808" width="80" height="32" rx="13" fill="url(#gold)"/>
+<g fill="#CF4F18"><ellipse cx="614" cy="778" rx="42" ry="38"/><path d="M582 838H646Q646 878 614 900Q582 878 582 838z"/></g>
+<path d="M644 768Q612 772 592 800" fill="none" stroke="#7E240F" stroke-width="8" stroke-linecap="round"/>
+<rect x="574" y="808" width="80" height="32" rx="13" fill="#C98025"/>
+<!-- fat middle braid -->
+<path d="M374 772Q374 716 454 712Q534 716 534 772Q532 812 510 830H398Q376 812 374 772z" fill="#E25F1E"/><path d="M394 756Q450 784 514 748M398 792Q454 814 512 784" fill="none" stroke="#A83514" stroke-width="9" stroke-linecap="round"/>
+<path d="M402 846H506Q502 890 454 916Q406 890 402 846z" fill="#D2531A"/><rect x="386" y="816" width="136" height="40" rx="16" fill="url(#gold)"/><path d="M438 824V848M470 824V848M438 824L470 848M470 824L438 848" stroke="#7E3F10" stroke-width="6" stroke-linecap="round"/>
+<!-- mouth -->
+<path d="M352 574H556C562 650 520 694 454 694S346 650 352 574z" fill="#F7BE94"/><path d="M360 570H548C552 640 514 681 454 681S356 640 360 570z" fill="#0A0418"/>
+<path d="M384 570H524V596Q524 614 506 614H402Q384 614 384 596z" fill="#fff"/><path d="M394 658Q408 628 454 628T514 658Q490 681 454 681T394 658z" fill="#E2543A"/>
+<!-- moustache: two plump puffs -->
+<path d="M454 516C404 492 340 506 310 544C288 572 254 574 232 546C224 606 274 642 330 628C388 614 414 584 454 582z" fill="#F07A30"/>
+<path d="M454 516C504 492 568 506 598 544C620 572 654 574 676 546C684 606 634 642 578 628C520 614 494 584 454 582z" fill="#CF4F18"/>
+<path d="M232 546C254 574 288 572 310 544" fill="none" stroke="#FBE6C8" stroke-width="8" stroke-linecap="round"/>
+<!-- eyes, brows -->
+<ellipse cx="350" cy="438" rx="30" ry="34" fill="#060213"/><ellipse cx="558" cy="438" rx="30" ry="34" fill="#060213"/><circle cx="340" cy="425" r="10" fill="#fff"/><circle cx="548" cy="425" r="10" fill="#fff"/>
+<!-- potato nose -->
+<ellipse cx="454" cy="492" rx="66" ry="54" fill="url(#nose)"/><ellipse cx="438" cy="468" rx="27" ry="15" fill="#FBE6C8"/>
+<!-- helmet -->
+<g clip-path="url(#dome)"><rect x="180" y="50" width="550" height="270" fill="url(#steel)"/><path d="M570 40C650 120 660 220 640 320H740V40z" fill="#3A3D74"/><path d="M420 40H488V310H420z" fill="url(#gold)"/><path d="M488 40H502V310H488z" fill="#3A3D74" opacity=".5"/></g>
+<path d="M203 270C208 146 304 72 442 69" fill="none" stroke="#FBE6C8" stroke-width="16" stroke-linecap="round"/>
+<!-- the quiff escapes from under the brim -->
+<g transform="translate(-118 80) scale(1.26 .8)">
+<path d="M246 236C330 230 420 232 480 236C540 244 610 262 640 250C664 238 676 214 668 192C708 206 722 262 700 306C672 362 588 372 520 344C460 320 420 300 372 300C310 302 272 310 246 350z" fill="#E25F1E"/>
+<path d="M700 306C672 362 588 372 520 344C480 328 450 314 420 306C500 312 540 334 600 328C660 322 700 290 706 246C712 268 710 288 700 306z" fill="#A83514"/>
+</g>
+<path d="M724 236C732 252 727 270 712 282" fill="none" stroke="#FBE6C8" stroke-width="14" stroke-linecap="round"/>
+<path d="M600 331Q640 334 678 321" fill="none" stroke="#8F2B12" stroke-width="14" stroke-linecap="round"/>
+<!-- brows sit over the quiff -->
+<path d="M308 388Q344 362 386 384M522 384Q564 362 600 388" fill="none" stroke="#BF4316" stroke-width="29" stroke-linecap="round"/>
+<!-- band with a rune -->
+<path d="M184 254Q454 194 724 254Q734 286 722 318Q454 262 186 318Q174 286 184 254z" fill="url(#gold)"/><path d="M190 258Q320 228 446 225" fill="none" stroke="#FFF0C8" stroke-width="9" stroke-linecap="round"/>
+<path d="M454 188L502 250L454 316L406 250z" fill="#2B2D5E" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/><path d="M435 230V272M473 230V272M435 230L473 272M473 230L435 272" stroke="#8FD3E8" stroke-width="7" stroke-linecap="round"/>
+<g fill="#8A4F17"><circle cx="232" cy="280" r="10"/><circle cx="324" cy="263" r="10"/><circle cx="584" cy="263" r="10"/><circle cx="676" cy="280" r="10"/></g>
+</svg>
