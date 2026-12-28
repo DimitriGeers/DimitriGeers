@@ -1,0 +1,78 @@
+name: mine
+
+# Visitors dig through issues titled "dig: C4". Every night the seam of the past year is refreshed.
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: mine
+  queue: max # by default a new run cancels the one that is waiting, and a visitor loses their dig
+
+jobs:
+  mine:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'dig:')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EVENT: ${{ github.event_name }}
+      ISSUE: ${{ github.event.issue.number }}
+      ANSWER: /tmp/answer.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dig and redraw
+        id: dig
+        run: |
+          if [ "$EVENT" = "issues" ]; then
+            python -m generators.play --event "$GITHUB_EVENT_PATH" --answer "$ANSWER"
+          else
+            python -m generators.play --refresh
+          fi
+
+      - name: Commit and push
+        if: steps.dig.outputs.changed == 'yes'
+        env:
+          WHAT: ${{ steps.dig.outputs.what }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets generators README.md
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "chore(mine): $WHAT"
+          for attempt in 1 2 3; do
+            git pull --rebase origin master && git push origin HEAD:master && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Answer and close the issue
+        if: github.event_name == 'issues' && always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          # Without a pushed commit there is no new tunnel, so do not announce one.
+          if [ "$JOB_STATUS" != "success" ] || [ ! -s "$ANSWER" ]; then
+            echo "🪨 The pick broke, so nothing was dug. Please try again later." > "$ANSWER"
+          fi
+          # Files on master are cached for minutes, so show the map of this very commit.
+          sed -i "s|/master/assets/|/$(git rev-parse HEAD)/assets/|g" "$ANSWER"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$ANSWER"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed
