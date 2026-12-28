@@ -24,6 +24,32 @@ I never stop learning, whether that means a new technology or a better way to le
 
 <img src="./assets/shaft-120.svg?v=bf9877da494a" alt="" width="100%">
 
+## The Forge
+
+*By night: Programmer, Automation & IoT Enthusiast, Gamer*
+
+<img src="./assets/forge.svg?v=dba7d07fff95" alt="A dwarf hammers at an anvil beside a furnace, under two shields marked PY and JS, while a small clockwork machine carries crates along a belt by itself" width="100%">
+
+When the professional helmet comes off, I light the forge.
+
+- **Favourite tools:** Python 🐍 and JavaScript 📜
+- **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
+- **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
+
+<img src="./assets/shaft-250.svg?v=781ed2f6121e" alt="" width="100%">
+
+## The Seam
+
+My past year on GitHub, one step per week. Quiet weeks are plain rock. Busier weeks hold coal, iron, gold or gems.
+
+<img src="./assets/seam.svg?v=8e83bfe3eff8" alt="A seam of ore through the rock, showing my GitHub contributions of the past year week by week" width="100%">
+
+<!-- SEAM:SUMMARY:START -->
+<p align="center"><sub>91 contributions in 11 of the last 52 weeks</sub></p>
+<!-- SEAM:SUMMARY:END -->
+
+<img src="./assets/shaft-400.svg?v=9619ab8b9dea" alt="" width="100%">
+
 ## The Dig
 
 **This mine is real, and you can dig in it.** Pick a numbered site on the map, click its sign and submit the issue that opens. A dwarf digs there and tells you what turned up. Your tunnel stays.
@@ -66,32 +92,6 @@ I never stop learning, whether that means a new technology or a better way to le
 
   Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
 </details>
-
-<img src="./assets/shaft-250.svg?v=781ed2f6121e" alt="" width="100%">
-
-## The Forge
-
-*By night: Programmer, Automation & IoT Enthusiast, Gamer*
-
-<img src="./assets/forge.svg?v=dba7d07fff95" alt="A dwarf hammers at an anvil beside a furnace, under two shields marked PY and JS, while a small clockwork machine carries crates along a belt by itself" width="100%">
-
-When the professional helmet comes off, I light the forge.
-
-- **Favourite tools:** Python 🐍 and JavaScript 📜
-- **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
-- **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
-
-<img src="./assets/shaft-400.svg?v=9619ab8b9dea" alt="" width="100%">
-
-## The Seam
-
-My past year on GitHub, one step per week. Quiet weeks are plain rock. Busier weeks hold coal, iron, gold or gems.
-
-<img src="./assets/seam.svg?v=8e83bfe3eff8" alt="A seam of ore through the rock, showing my GitHub contributions of the past year week by week" width="100%">
-
-<!-- SEAM:SUMMARY:START -->
-<p align="center"><sub>91 contributions in 11 of the last 52 weeks</sub></p>
-<!-- SEAM:SUMMARY:END -->
 
 <img src="./assets/shaft-600.svg?v=fa95cee10ac3" alt="" width="100%">
 
