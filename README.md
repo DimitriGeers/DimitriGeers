@@ -93,7 +93,7 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
   Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
 </details>
 
-<img src="./assets/shaft-600.svg?v=fa95cee10ac3" alt="" width="100%">
+<img src="./assets/shaft-600.svg?v=6fce84900969" alt="" width="100%">
 
 ## The Lift
 

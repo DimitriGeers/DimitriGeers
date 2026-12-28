@@ -62,6 +62,15 @@ CAVE = (140, 208)  # the columns of the dome at -250 m
 # The mushroom in it: the width of its cap, row by row.
 CAP = (8, 14, 20, 24, 28, 30, 30, 26)
 
+CHEST = 66  # at -600 m
+WALK = (22, 68)  # when he is in the hallway, in percent of a trip without a stop
+AJAR = ".YYYYYY. YyyyyyyY GGGGGGGG .GGGGGG. WWWYYWWW WwwYYwwW WwwwwwwW .wwwwww.".split()
+OPEN = ".YYYYYY. YyyyyyyY YddddddY YdgGgddY YgGgGTtY WWWYYWWW WwwYYwwW WwwwwwwW .wwwwww.".split()
+CHEST_COLOURS = dict(Y=stone.GOLD, y=stone.GOLD_DARK, W=stone.WOOD_LIGHT, w=stone.WOOD, d=stone.WOOD_DARK, G=stone.GOLD_LIGHT, g=stone.GOLD,
+                     T=stone.TEAL_LIGHT, t=stone.TEAL)
+# What jumps out of it: where it lands, how high it flies, and whether it is a gem.
+LOOT = ((57, 6, False), (61, 8, True), (76, 8, False), (80, 7, False), (84, 5, True))
+
 # He guards the gold, and you no take his candle.
 KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkkkkkkk.. .kwwkkk... ..vvvvv..k "
           ".kvvvvvkk. ..vVVVv... ..kk.kk...").split()
@@ -165,10 +174,9 @@ def glimpse(g: Grid, depth: int) -> str:
                 + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores + ambush())
     if depth == 400:  # a gem cave with its guard
         return raid()
-    # The deepest hallway: a relic, and somebody in the dark who keeps an eye on it.
-    put(world.RELIC, 66)
+    # The deepest hallway: a chest, see treasure(), and somebody in the dark who keeps an eye on it.
     eyes = Grid().rect(140, 16, 2, 2, stone.HOT).rect(145, 16, 2, 2, stone.HOT)
-    return stone.glow(70, FLOOR - 3, (11, .10), (6, .12)) + stone.twinkle(71, FLOOR - 6, .8) + eyes.svg("flicker")
+    return stone.glow(CHEST + 4, FLOOR - 3, (11, .10), (6, .12)) + eyes.svg("flicker")
 
 
 def kobold(x: int) -> str:
@@ -224,6 +232,38 @@ def ambush_css(walk: int, top: int, bottom: int) -> str:
             ".burst{opacity:0;animation:burst 16s steps(1) infinite}@keyframes burst{0%,55%{opacity:0}52.5%{opacity:1}}")
 
 
+def shown(name: str, *spans: tuple, still: int = 0) -> str:
+    """The style of something that is only visible in these parts of the trip. Still: whether it shows without animation."""
+    frames = "".join(f"{start:g}%{{opacity:1}}" + (f"{end:g}%{{opacity:0}}" if end < 100 else "") for start, end in spans)
+    before = "0%{opacity:0}" if spans[0][0] else ""
+    return f".{name}{{opacity:{still};animation:{name} 16s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
+
+
+def treasure() -> tuple[str, str]:
+    """The chest at -600 m and its styles. It opens when the dwarf gets there, and stays open. He passes behind it, so it covers him."""
+    start_x = LEFT + 3
+    opens = round(WALK[0] + (CHEST - 9 - start_x) / (107 - start_x) * (WALK[1] - WALK[0]), 1)
+    wide = opens + 1
+    rows, colours = mine_map.SPRITES[world.RELIC]
+    closed = Grid().sprite(CHEST, FLOOR - len(rows), rows, colours).svg() + stone.twinkle(CHEST + 5, FLOOR - 6, .8)
+    ajar, opened = (Grid().sprite(CHEST, FLOOR - len(rows), rows, CHEST_COLOURS).svg() for rows in (AJAR, OPEN))
+    light = stone.glow(CHEST + 4, FLOOR - 5, (16, .10), (9, .14))
+    sparkles = stone.twinkle(CHEST + 2, FLOOR - 5, .2) + stone.twinkle(CHEST + 5, FLOOR - 6, 1.4)
+    content = stone.group(closed, "closed") + stone.group(ajar, "ajar") + stone.group(light + opened + sparkles, "open")
+    css = shown("closed", (0, opens)) + shown("ajar", (opens, wide)) + shown("open", (wide, 100), still=1)
+    for i, (x, height, gem) in enumerate(LOOT):
+        light, body = (stone.TEAL_LIGHT, stone.TEAL) if gem else (stone.GOLD_LIGHT, stone.GOLD)
+        content += Grid().rect(x, FLOOR - 2, 2, 2, body).put(x, FLOOR - 2, light).svg(f"loot{i}")
+        path, steps = "0%{opacity:0}", 8
+        for step in range(steps + 1):  # from the chest in an arc to the floor
+            done = step / steps
+            away = round((CHEST + 3 - x) * (1 - done))
+            up = round(4 * (1 - done) + height * 4 * done * (1 - done) * .8)
+            path += f"{wide + i * .3 + step * .5:.1f}%{{opacity:1;transform:translate({away}px,{-up}px)}}"
+        css += f".loot{i}{{animation:loot{i} 16s steps(1) infinite}}@keyframes loot{i}{{{path}100%{{opacity:1;transform:none}}}}"
+    return content, css
+
+
 def raid() -> str:
     """The gem cave at -400 m: gems that he picks up on his way, and the bat that he has to beat in between."""
     gems = ""
@@ -250,12 +290,6 @@ def raid_css(start_x: int, end_x: int, bottom: int) -> str:
     """His trip through the gem cave. Without animation he stands in front of the bat, with the first two gems in his bag."""
     (leave, meet), (go_on, arrive) = RAID_WALKS
     first, second = start_x - RAID, RAID - end_x
-
-    def shown(name: str, *spans: tuple, still: int = 0) -> str:
-        """Only visible in these parts of the trip."""
-        frames = "".join(f"{start:g}%{{opacity:1}}" + (f"{end:g}%{{opacity:0}}" if end < 100 else "") for start, end in spans)
-        before = "0%{opacity:0}" if spans[0][0] else ""
-        return f".{name}{{opacity:{still};animation:{name} 16s steps(1) infinite}}@keyframes {name}{{{before}{frames}}}"
 
     css = (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:none;animation-timing-function:steps({FLOOR // 2})}}"
            f"{leave}%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({first // 2})}}"
@@ -366,8 +400,8 @@ def draw(depth: int) -> str:
         css = raid_css(start_x, start_x + walk, bottom_edge)  # no bucket here
     else:
         css += (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
-                f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({abs(walk) // 2})}}"
-                f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
+                f"{WALK[0]}%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({abs(walk) // 2})}}"
+                f"{WALK[1]}%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
                 f"100%{{transform:translate({walk}px,{bottom_edge + 10}px)}}}}"
                 ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,68%{opacity:1}22%{opacity:0}}"
                 ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
@@ -376,6 +410,9 @@ def draw(depth: int) -> str:
         below = hoist = ""
     content = (below + g.svg() + lively + dark + hoist
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
+    if depth == 600:
+        chest, chest_css = treasure()
+        content, css = content + chest, css + chest_css
     if shape:  # the part above the usual top edge has negative rows
         content = f'<g transform="translate(0 {extra})">{content}</g>'
     return stone.picture(
