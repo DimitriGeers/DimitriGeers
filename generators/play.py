@@ -1,7 +1,7 @@
 """Entry point of the mine: handles a dig and redraws the page.
 
     python -m generators.play                                  redraw everything
-    python -m generators.play --refresh                        fetch Dimitri's year first
+    python -m generators.play --refresh                        fetch Dimitri's finds first
     python -m generators.play --title "dig: C4" --actor me     dig, as a visitor would
     python -m generators.play --event "$GITHUB_EVENT_PATH"     dig, from a GitHub issue
 """

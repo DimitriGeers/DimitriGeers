@@ -2,6 +2,7 @@
 
 On top of the strip a piece of the floor above sticks out. The ladder of the banner comes down into it on the left, and
 a hallway leads to the shaft in the middle, which goes further down. The image is see-through where the rest would be.
+At -400 m the ladder comes from the seam, so there it is on the right and the piece above the strip is mirrored.
 At most depths the top right has crumbled away. The depths in SHAPES have an outline of their own and a longer hallway.
 """
 
@@ -18,6 +19,8 @@ STRIP = 30  # where the full-width strip starts, below the piece that sticks out
 ROOF, FLOOR = 10, 24  # of the hallway in that piece
 LEFT, RIGHT = gate.SHAFT  # the same columns as in the banner, so the two line up
 MIDDLE = (106, 134)  # the shaft that goes on down from the hallway, with room for a ladder and a bucket
+FAR_RIGHT = (222, 235)  # where the ladder from the seam comes down
+MIRRORED = 400  # the depth below the seam
 EXTRA = 12  # a strip with its own shape can be this much higher and lower than the others
 
 
@@ -94,6 +97,8 @@ def outline(rng: random.Random, depth: int) -> Grid:
     right, bottom = stone.WIDTH - 1, HEIGHT - 1
     for x, y in ((0, 0), (1, 0), (0, 1)):  # the same corners as the other images
         del seen.pixels[(x, y)], seen.pixels[(x, bottom - y)], seen.pixels[(right - x, STRIP + y)], seen.pixels[(right - x, bottom - y)]
+    if depth == MIRRORED:
+        seen.pixels = {(right - x, y): colour for (x, y), colour in seen.pixels.items()}
     return seen
 
 
@@ -152,11 +157,11 @@ def glimpse(g: Grid, depth: int) -> str:
         return (stone.glow(175, 6, (24, .07), (17, .09), colour=stone.TEAL)
                 + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores + ambush())
     if depth == 400:  # a gem cave with its guard
-        for x in (50, 70, 88, 96):
+        for x in (136, 144, 162, 182):
             put(world.GEM, x)
         rows, colours = mine_map.SPRITES["bat"]
-        return (Grid().sprite(79, ROOF + 1, rows, colours).svg("bob") + stone.twinkle(53, FLOOR - 4, .3)
-                + stone.twinkle(73, FLOOR - 4, 1.5) + stone.twinkle(91, FLOOR - 4, 2.6))
+        return (Grid().sprite(151, ROOF + 1, rows, colours).svg("bob") + stone.twinkle(139, FLOOR - 4, .3)
+                + stone.twinkle(165, FLOOR - 4, 1.5) + stone.twinkle(185, FLOOR - 4, 2.6))
     # The deepest hallway: a relic, and somebody in the dark who keeps an eye on it.
     put(world.RELIC, 66)
     eyes = Grid().rect(140, 16, 2, 2, stone.HOT).rect(145, 16, 2, 2, stone.HOT)
@@ -229,22 +234,28 @@ def draw(depth: int) -> str:
     extra = EXTRA if shape else 0
     top_edge, bottom_edge, reach = -extra, HEIGHT + extra, shape.reach if shape else 180  # reach: how far the hallway goes on
     seen = own_outline(shape) if shape else outline(rng, depth)
-    g = stone.bricks(Grid(), 0, top_edge, stone.WIDTH if shape else reach, STRIP + extra, rng, TILE)
+    mirrored = depth == MIRRORED
+    entry, entry_end = (stone.WIDTH - FAR_RIGHT[1], stone.WIDTH - FAR_RIGHT[0]) if mirrored else (LEFT, RIGHT)  # as if it were on the left
+    rock = stone.bricks(Grid(), stone.WIDTH - reach if mirrored else 0, top_edge, stone.WIDTH if shape else reach, STRIP + extra, rng, TILE)
+    g = Grid()
     for (x, y), colour in strip(depth).pixels.items():
-        g.put(x, STRIP + y, colour)
+        rock.put(x, STRIP + y, colour)
     # The ladder from above, the hallway, and the opening of the middle shaft in its floor.
     left, right = MIDDLE
-    g.rect(LEFT, top_edge, RIGHT - LEFT, FLOOR + extra, stone.HOLE).rect(LEFT - 1, top_edge, 1, FLOOR + extra, stone.EDGE)
-    g.rect(RIGHT, top_edge, 1, ROOF + extra, stone.EDGE)
-    for x in range(RIGHT, reach):
+    g.rect(entry, top_edge, entry_end - entry, FLOOR + extra, stone.HOLE).rect(entry - 1, top_edge, 1, FLOOR + extra, stone.EDGE)
+    g.rect(entry_end, top_edge, 1, ROOF + extra, stone.EDGE)
+    for x in range(entry_end, reach):
         roof = ROOF - (x // 7 % 3 == 0)
         if depth == 250 and CAVE[0] < x < CAVE[1]:
             roof -= min(x - CAVE[0], CAVE[1] - x, 13)
         g.rect(x, roof, 1, FLOOR - roof, stone.HOLE).put(x, roof - 1, stone.EDGE)
-    g.rect(LEFT - 1, FLOOR, reach + 1 - LEFT, 1, stone.STONE_LIGHT)
+    g.rect(entry - 1, FLOOR, reach + 1 - entry, 1, stone.STONE_LIGHT)
     g.rect(left, FLOOR, right - left, STRIP - FLOOR, stone.HOLE)
     g.rect(left - 1, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE).rect(right, FLOOR + 1, 1, STRIP - FLOOR - 1, stone.EDGE)
-    gate.ladder(g, top_edge, FLOOR, top_edge + 1)
+    for (x, y), colour in g.pixels.items():  # the middle shaft is in the exact middle, so it stays where it is
+        rock.put(stone.WIDTH - 1 - x if mirrored else x, y, colour)
+    g = rock
+    gate.ladder(g, top_edge, FLOOR, top_edge + 1, (FAR_RIGHT[0] if mirrored else LEFT) + 2)
     top = FLOOR - 6  # the second ladder sticks out above the floor
     g.rect(108, top, 1, bottom_edge - top, stone.WOOD).rect(114, top, 1, bottom_edge - top, stone.WOOD)
     for y in range(top + 2, bottom_edge, 4):
@@ -253,21 +264,27 @@ def draw(depth: int) -> str:
         g.rect(reach, ROOF - 1, 1, FLOOR - ROOF + 2, stone.EDGE)  # the hallway ends here
         for x, y, ore in shape.ore:
             g.nugget(x, y, 4, 3, ore)
-    for y in () if shape else (5, 18):
+    if mirrored:  # planks to the ladder, because he comes from the other side here
+        g.rect(115, FLOOR, right - 115, 1, stone.WOOD_LIGHT).rect(115, FLOOR + 1, right - 115, 1, stone.WOOD_DARK)
+        g.nugget(188, 3, 4, 3, gate.GEM)
+    for y in () if shape or mirrored else (5, 18):
         g.nugget(rng.randrange(4, 22), y, 4, 3, rng.choice((gate.GOLD, gate.GEM, gate.COAL)))
     lively = glimpse(g, depth)
     dark = kobold(207) if depth == 120 else ""
-    if not shape:
+    if mirrored:
+        dark = "".join(f'<path fill="{stone.NIGHT}" opacity=".25" d="M{stone.WIDTH - reach} 0h{w}v{STRIP}h-{w}z"/>' for w in (42, 32))
+    elif not shape:
         dark = "".join(f'<path fill="{stone.NIGHT}" opacity=".25" d="M{x} 0h{180 - x}v{STRIP}h-{180 - x}z"/>' for x in (138, 148))
     # The bucket hangs from a winch under the roof.
     winch = Grid().rect(119, ROOF, 11, 1, stone.WOOD_LIGHT).rect(122, ROOF + 1, 5, 3, stone.STEEL).rect(123, ROOF + 2, 3, 1, stone.STEEL_DARK)
     bucket = Grid().rect(124, -40 - extra, 1, 40 + extra, stone.STEEL_DARK).rect(120, 0, 9, 1, stone.STEEL_LIGHT).rect(121, 1, 7, 6, stone.STEEL)
     bucket.rect(121, 3, 7, 1, stone.STEEL_DARK)
     below = f'<clipPath id="below"><path d="M{left} {ROOF + 4}H{right}V{bottom_edge}H{left}z"/></clipPath>'
-    # A dwarf climbs down on the left, walks through the hallway and climbs down in the middle. On a ladder you see his back.
-    back = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, {**stone.DWARF_COLOURS, **dict.fromkeys("SWEN", stone.EMBER)})
-    front = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, stone.DWARF_COLOURS)
-    walk = 107 - LEFT - 3
+    # A dwarf climbs down on one side, walks through the hallway and climbs down in the middle. On a ladder you see his back.
+    start_x = FAR_RIGHT[0] + 3 if mirrored else LEFT + 3
+    back = Grid().sprite(start_x, -10, stone.SMALL_DWARF, {**stone.DWARF_COLOURS, **dict.fromkeys("SWEN", stone.EMBER)})
+    front = Grid().sprite(start_x, -10, stone.SMALL_DWARF, stone.DWARF_COLOURS, flip=mirrored)
+    walk = 107 - start_x
     start = f"translate(0,{top_edge}px)" if shape else "none"
     css = (f".bucket{{transform:translate(0,{STRIP}px);animation:bucket 8s steps(38) infinite}}@keyframes bucket{{"
            f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}")
@@ -275,12 +292,16 @@ def draw(depth: int) -> str:
         css += ambush_css(walk, top_edge, bottom_edge)
     else:
         css += (f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
-                f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({walk // 2})}}"
+                f"22%{{transform:translate(0,{FLOOR}px);animation-timing-function:steps({abs(walk) // 2})}}"
                 f"68%{{transform:translate({walk}px,{FLOOR}px);animation-timing-function:steps({(bottom_edge + 10 - FLOOR) // 2})}}"
                 f"100%{{transform:translate({walk}px,{bottom_edge + 10}px)}}}}"
                 ".back{animation:back 16s steps(1) infinite}@keyframes back{0%,68%{opacity:1}22%{opacity:0}}"
                 ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
-    content = (below + g.svg() + lively + dark + f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
+    hoist = f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
+    if mirrored:  # the planks are in the way of a bucket
+        below = hoist = ""
+        css = css[css.index(".trip"):]
+    content = (below + g.svg() + lively + dark + hoist
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
     if shape:  # the part above the usual top edge has negative rows
         content = f'<g transform="translate(0 {extra})">{content}</g>'

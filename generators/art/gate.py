@@ -114,8 +114,7 @@ def pine(g: Grid, cx: int, base: int, h: int) -> None:
             g.rect(cx - half, y, half + 1, 1, "#D5DDF5")
 
 
-def ladder(g: Grid, top: int, bottom: int, first_rung: int) -> None:
-    x = SHAFT[0] + 2
+def ladder(g: Grid, top: int, bottom: int, first_rung: int, x: int = SHAFT[0] + 2) -> None:
     g.rect(x, top, 1, bottom - top, stone.WOOD_LIGHT).rect(x + 8, top, 1, bottom - top, stone.WOOD)
     for y in range(first_rung, bottom, 4):
         g.rect(x + 1, y, 7, 1, stone.WOOD_LIGHT)

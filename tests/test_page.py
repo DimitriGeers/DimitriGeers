@@ -40,6 +40,14 @@ class Page(unittest.TestCase):
             self.assertNotIn("<script", svg)
             self.assertNotIn("href", svg)
 
+    def test_seam_only_counts_active_months(self):
+        days = [{"date": "2024-01-31", "contributionCount": 2}, {"date": "2024-02-01", "contributionCount": 0},
+                {"date": "2025-03-01", "contributionCount": 1}, {"date": "2024-01-02", "contributionCount": 3}]
+        found = seam.by_month(days)
+        self.assertEqual(found, [{"month": "2024-01", "count": 5}, {"month": "2025-03", "count": 1}])
+        self.assertEqual(seam.summary(found), "6 contributions since 2024")
+        for history in ([], found[:1], found):
+            ET.fromstring(play.seam_art.draw(history))
 
     def test_level_names_fit_on_the_map(self):
         for number in range(1, 100):

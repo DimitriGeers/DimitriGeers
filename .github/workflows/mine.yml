@@ -1,6 +1,6 @@
 name: mine
 
-# Visitors dig through issues titled "dig: C4". Every night the seam of the past year is refreshed.
+# Visitors dig through issues titled "dig: C4". Every night the seam of Dimitri's finds is refreshed.
 
 on:
   issues:
