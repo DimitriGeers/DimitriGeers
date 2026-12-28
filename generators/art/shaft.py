@@ -69,7 +69,8 @@ OPEN = ".YYYYYY. YyyyyyyY YddddddY YdgGgddY YgGgGTtY WWWYYWWW WwwYYwwW WwwwwwwW 
 CHEST_COLOURS = dict(Y=stone.GOLD, y=stone.GOLD_DARK, W=stone.WOOD_LIGHT, w=stone.WOOD, d=stone.WOOD_DARK, G=stone.GOLD_LIGHT, g=stone.GOLD,
                      T=stone.TEAL_LIGHT, t=stone.TEAL)
 # What jumps out of it: where it lands, how high it flies, and whether it is a gem.
-LOOT = ((57, 6, False), (61, 8, True), (76, 8, False), (80, 7, False), (84, 5, True))
+# He picks up what lands ahead of him, and what lands behind him stays on the floor.
+LOOT = ((57, 6, False), (61, 8, True), (77, 8, False), (86, 7, False), (95, 5, True))
 
 # He guards the gold, and you no take his candle.
 KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkkkkkkk.. .kwwkkk... ..vvvvv..k "
@@ -252,7 +253,12 @@ def plus_one(i: int, x: int, when: float, colour: str = stone.TEAL_LIGHT) -> tup
 def treasure() -> tuple[str, str]:
     """The chest at -600 m and its styles. It opens when the dwarf gets there, and stays open. He passes behind it, so it covers him."""
     start_x = LEFT + 3
-    opens = round(WALK[0] + (CHEST - 9 - start_x) / (107 - start_x) * (WALK[1] - WALK[0]), 1)
+
+    def reaches(x: int) -> float:
+        """When he gets to this column."""
+        return round(WALK[0] + (x - start_x) / (107 - start_x) * (WALK[1] - WALK[0]), 1)
+
+    opens = reaches(CHEST - 9)
     wide = opens + 1
     rows, colours = mine_map.SPRITES[world.RELIC]
     closed = Grid().sprite(CHEST, FLOOR - len(rows), rows, colours).svg() + stone.twinkle(CHEST + 5, FLOOR - 6, .8)
@@ -270,7 +276,14 @@ def treasure() -> tuple[str, str]:
             away = round((CHEST + 3 - x) * (1 - done))
             up = round(4 * (1 - done) + height * 4 * done * (1 - done) * .8)
             path += f"{wide + i * .3 + step * .5:.1f}%{{opacity:1;transform:translate({away}px,{-up}px)}}"
-        css += f".loot{i}{{animation:loot{i} 16s steps(1) infinite}}@keyframes loot{i}{{{path}100%{{opacity:1;transform:none}}}}"
+        if x > CHEST:
+            when = reaches(x - 6)  # his feet touch it
+            path += f"{when:g}%,100%{{opacity:0;transform:none}}"
+            plus, plus_css = plus_one(i, x - 2, when, light)
+            content, css = content + plus, css + plus_css
+        else:
+            path += "100%{opacity:1;transform:none}"
+        css += f".loot{i}{{animation:loot{i} 16s steps(1) infinite}}@keyframes loot{i}{{{path}}}"
     return content, css
 
 
