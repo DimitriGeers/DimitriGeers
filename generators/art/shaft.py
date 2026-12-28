@@ -6,6 +6,8 @@ At -400 m the ladder comes from the seam, so there it is on the right and the pi
 At most depths the top right has crumbled away. The depths in SHAPES have an outline of their own and a longer hallway.
 """
 
+from __future__ import annotations
+
 import random
 from typing import NamedTuple
 
@@ -176,16 +178,24 @@ def kobold(x: int) -> str:
     return stone.glow(x + 4, top, (12, .10), (7, .16)) + Grid().sprite(x, top, KOBOLD, KOBOLD_COLOURS).svg() + flames
 
 
+def swordsman(x: int) -> tuple[Grid, Grid]:
+    """The dwarf with his sword lifted, and with the sword down on whatever stands to the right of him."""
+    y, skin, sleeve = FLOOR - 10, stone.DWARF_COLOURS["S"], stone.DWARF_COLOURS["T"]
+    lifted = Grid().sprite(x, y, stone.SMALL_DWARF, stone.DWARF_COLOURS)
+    lifted.rect(x + 7, y + 4, 1, 3, sleeve).rect(x + 8, y + 4, 3, 2, skin)
+    lifted.rect(x + 9, y + 3, 4, 1, stone.GOLD).rect(x + 10, y - 4, 1, 7, stone.STEEL_LIGHT).rect(x + 11, y - 3, 1, 6, stone.STEEL)
+    strike = Grid().sprite(x + 1, y, stone.SMALL_DWARF, stone.DWARF_COLOURS)
+    strike.rect(x + 8, y + 5, 3, 2, skin).rect(x + 11, y + 4, 1, 4, stone.GOLD)
+    strike.rect(x + 12, y + 5, 9, 1, stone.STEEL_LIGHT).rect(x + 12, y + 6, 8, 1, stone.STEEL)
+    return lifted, strike
+
+
 def ambush() -> str:
     """The dwarf from the ladder meets a crawler: it drops from the roof, he lifts his sword and strikes until it is gone."""
     x, y, bug = DUEL, FLOOR - 10, FLOOR - len(CRAWLER)
-    skin, sleeve = stone.DWARF_COLOURS["S"], stone.DWARF_COLOURS["T"]
-    lifted = Grid().sprite(x, y, stone.SMALL_DWARF, stone.DWARF_COLOURS).sprite(x + 18, bug, CRAWLER, CRAWLER_COLOURS)
-    lifted.rect(x + 7, y + 4, 1, 3, sleeve).rect(x + 8, y + 4, 3, 2, skin)
-    lifted.rect(x + 9, y + 3, 4, 1, stone.GOLD).rect(x + 10, y - 4, 1, 7, stone.STEEL_LIGHT).rect(x + 11, y - 3, 1, 6, stone.STEEL)
-    strike = Grid().sprite(x + 1, y, stone.SMALL_DWARF, stone.DWARF_COLOURS).sprite(x + 19, bug, CRAWLER, CRAWLER_COLOURS)
-    strike.rect(x + 8, y + 5, 3, 2, skin).rect(x + 11, y + 4, 1, 4, stone.GOLD)
-    strike.rect(x + 12, y + 5, 9, 1, stone.STEEL_LIGHT).rect(x + 12, y + 6, 8, 1, stone.STEEL)
+    lifted, strike = Grid().sprite(x + 18, bug, CRAWLER, CRAWLER_COLOURS), Grid().sprite(x + 19, bug, CRAWLER, CRAWLER_COLOURS)
+    for g, dwarf in zip((lifted, strike), swordsman(x)):
+        g.pixels.update(dwarf.pixels)
     for dx, dy in ((21, 1), (19, 2), (17, 0), (18, 8), (23, -1)):
         strike.put(x + dx, y + dy, stone.HOT)
     light = stone.glow(x + 25, bug + 3, (10, .08), (6, .12), colour=stone.TEAL)
