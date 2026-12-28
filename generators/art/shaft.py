@@ -2,11 +2,11 @@
 
 On top of the strip a piece of the floor above sticks out. The ladder of the banner comes down into it on the left, and
 a hallway leads to the shaft in the middle, which goes further down. The image is see-through where the rest would be.
-At most depths the top right has crumbled away. At the depth STEPPED the left side sticks up, the right side hangs down and the
-hallway runs on to the right.
+At most depths the top right has crumbled away. The depths in SHAPES have an outline of their own and a longer hallway.
 """
 
 import random
+from typing import NamedTuple
 
 from generators import stone
 from generators.art import gate, map as mine_map
@@ -18,21 +18,43 @@ STRIP = 30  # where the full-width strip starts, below the piece that sticks out
 ROOF, FLOOR = 10, 24  # of the hallway in that piece
 LEFT, RIGHT = gate.SHAFT  # the same columns as in the banner, so the two line up
 MIDDLE = (106, 134)  # the shaft that goes on down from the hallway, with room for a ladder and a bucket
-STEPPED, EXTRA = 120, 12  # this one is EXTRA higher on the left and EXTRA lower on the right
-# Its edges: from this column on, the rock starts or ends at this height.
-TOP = ((0, -12), (56, -8), (70, -4), (92, 0), (150, 3), (212, 5))
-BOTTOM = ((0, 35), (16, 40), (42, 45), (68, 51), (90, 57), (102, 64), (218, 60), (230, 54))
-# Loose blocks: the place, the size, and how many blocks are stuck to it.
-CRUMBS = ((67, -12, 3, 0), (80, -10, 3, 1), (103, -6, 4, 1), (163, -3, 2, 1), (222, -1, 3, 1), (4, 39, 4, 2), (29, 46, 2, 0), (49, 50, 4, 1),
-          (80, 57, 3, 1), (235, 59, 3, 0))
-STEPPED_ORE = ((8, 29, gate.GOLD), (50, 36, gate.GEM), (82, 44, gate.GOLD), (96, 30, gate.COAL), (148, 54, gate.GEM), (153, 56, gate.GEM),
-               (196, 50, gate.GOLD), (207, 34, gate.COAL), (226, 44, gate.GEM), (44, -6, gate.GOLD), (120, 3, gate.COAL))
+EXTRA = 12  # a strip with its own shape can be this much higher and lower than the others
+
+
+class Shape(NamedTuple):
+    top: tuple  # from this column on, the rock starts at this height
+    bottom: tuple  # and ends at this one
+    crumbs: tuple  # loose blocks: the place, the size, and how many blocks are stuck to it
+    ore: tuple
+    reach: int  # where the hallway ends
+
+
+SHAPES = {
+    # The left side sticks up and the right side hangs down.
+    120: Shape(
+        ((0, -12), (56, -8), (70, -4), (92, 0), (150, 3), (212, 5)),
+        ((0, 35), (16, 40), (42, 45), (68, 51), (90, 57), (102, 64), (218, 60), (230, 54)),
+        ((67, -12, 3, 0), (80, -10, 3, 1), (103, -6, 4, 1), (163, -3, 2, 1), (222, -1, 3, 1), (4, 39, 4, 2), (29, 46, 2, 0), (49, 50, 4, 1),
+         (80, 57, 3, 1), (235, 59, 3, 0)),
+        ((8, 29, gate.GOLD), (50, 36, gate.GEM), (82, 44, gate.GOLD), (96, 30, gate.COAL), (148, 54, gate.GEM), (153, 56, gate.GEM),
+         (196, 50, gate.GOLD), (207, 34, gate.COAL), (226, 44, gate.GEM), (44, -6, gate.GOLD), (120, 3, gate.COAL)), 226),
+    # A chimney around the ladder, a dome over the cave on the right, and both lower corners gone.
+    250: Shape(
+        ((0, 9), (8, 2), (19, -12), (52, -5), (60, 3), (98, 5), (136, 0), (143, -7), (152, -12), (198, -7), (207, 1), (218, 8)),
+        ((0, 29), (11, 38), (37, 33), (64, 46), (89, 41), (98, 64), (171, 59), (193, 50), (206, 37), (222, 30)),
+        ((9, -7, 4, 1), (64, -8, 3, 0), (77, -4, 5, 2), (112, -3, 3, 1), (127, -9, 4, 0), (219, -4, 5, 1), (7, 47, 6, 2), (32, 41, 3, 1), (47, 54, 4, 0),
+         (73, 52, 5, 1), (201, 56, 4, 1), (220, 42, 6, 2)),
+        ((14, 30, gate.GEM), (71, 38, gate.GOLD), (78, 33, gate.COAL), (146, 53, gate.GOLD), (194, 41, gate.GEM), (47, -4, gate.COAL),
+         (9, 49, gate.GOLD), (222, 45, gate.GEM)), 214),
+}
+CAVE = (140, 208)  # the columns of the dome at -250 m
+# The mushroom in it: the width of its cap, row by row.
+CAP = (8, 14, 20, 24, 28, 30, 30, 26)
 
 # He guards the gold, and you no take his candle.
 KOBOLD = ("....c..... ....c..... .k..c..k.. .kkkkkkk.. .kKkkkKk.. kkekkekkk. nkkkkkkk.. .kwwkkk... ..vvvvv..k "
           ".kvvvvvkk. ..vVVVv... ..kk.kk...").split()
 KOBOLD_COLOURS = dict(c="#FFF7D6", k="#A9784F", K="#7A5236", e=stone.GOLD_LIGHT, n="#3B2618", w="#FFFFFF", v="#4F6B4A", V="#354A33")
-
 
 def loose(seen: Grid, x: int, y: int, size: int, more: int) -> None:
     """A loose square block, with up to two others stuck to it: one on the right and one below."""
@@ -58,19 +80,19 @@ def outline(rng: random.Random, depth: int) -> Grid:
     return seen
 
 
-def stepped_outline() -> Grid:
-    """What can be seen at the depth STEPPED, counted from the top of the image."""
+def own_outline(shape: Shape) -> Grid:
+    """What can be seen of a strip with its own shape, counted from the top of the image."""
     seen = Grid()
     for x in range(stone.WIDTH):
-        top, bottom = (next(y for start, y in reversed(edge) if x >= start) for edge in (TOP, BOTTOM))
+        top, bottom = (next(y for start, y in reversed(edge) if x >= start) for edge in (shape.top, shape.bottom))
         seen.rect(x, top + EXTRA, 1, bottom - top, "seen")
     # Stubs that still hold on where the rock broke off.
-    for i, (edge, corner) in enumerate(((edge, corner) for edge in (TOP, BOTTOM) for corner in zip(edge, edge[1:]))):
+    for i, (edge, corner) in enumerate(((edge, corner) for edge in (shape.top, shape.bottom) for corner in zip(edge, edge[1:]))):
         (_, before), (x, after) = corner
         w, high, low = 2 + i % 3, min(before, after), max(before, after)
-        left = x - w if edge is BOTTOM and after > before else x
-        seen.rect(left, high + EXTRA + (edge is TOP), w, low - high - 1, "seen")
-    for x, y, size, more in CRUMBS:
+        left = x - w if edge is shape.bottom and after > before else x
+        seen.rect(left, high + EXTRA + (edge is shape.top), w, low - high - 1, "seen")
+    for x, y, size, more in shape.crumbs:
         loose(seen, x, y + EXTRA, size, more)
     return seen
 
@@ -99,11 +121,19 @@ def glimpse(g: Grid, depth: int) -> str:
             g.nugget(x, y, 5, 3, gate.GOLD)
         worker = Grid().sprite(91, FLOOR - 10, stone.SMALL_DWARF, stone.DWARF_COLOURS)
         return stone.lantern(49, ROOF, chain=2) + stone.lantern(83, ROOF, chain=2) + stone.lantern(161, ROOF + 2, chain=1) + worker.svg("bob") + stone.twinkle(178, 19, 1.2)
-    if depth == 250:  # damp and overgrown
-        for x in (50, 74, 94):
-            g.sprite(x, FLOOR - len(mine_map.MUSHROOMS), mine_map.MUSHROOMS, mine_map.MUSHROOM_COLOURS)
-        put("snail", 62)
-        return "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in (54, 78, 98))
+    if depth == 250:  # damp and overgrown, with a mushroom that has had all the time to grow
+        small = (49, 98, 148, 197)
+        for x in small:
+            g.sprite(x - 4, FLOOR - len(mine_map.MUSHROOMS), mine_map.MUSHROOMS, mine_map.MUSHROOM_COLOURS)
+        put("snail", 158)
+        g.rect(172, 6, 6, 18, "#D8DEE9").rect(176, 6, 2, 18, stone.STEEL).rect(171, 22, 8, 2, "#D8DEE9").rect(177, 22, 2, 2, stone.STEEL)
+        for i, w in enumerate(CAP):
+            g.rect(175 - w // 2, i, w, 1, stone.TEAL if i < 6 else stone.TEAL_DARK)
+        for x, y, w, h in ((169, 1, 4, 2), (177, 3, 5, 2), (164, 4, 3, 1), (186, 4, 2, 1), (173, 5, 2, 1)):
+            g.rect(x, y, w, h, stone.TEAL_LIGHT)
+        spores = "".join(stone.twinkle(x, y, delay, stone.TEAL_LIGHT) for x, y, delay in ((162, 12, .4), (189, 13, 1.7), (183, 18, 2.8), (154, 5, 2.2)))
+        return (stone.glow(175, 6, (24, .07), (17, .09), colour=stone.TEAL)
+                + "".join(stone.glow(x, FLOOR - 4, (11, .10), (6, .12), colour=stone.TEAL) for x in small) + spores)
     if depth == 400:  # a gem cave with its guard
         for x in (50, 70, 88, 96):
             put(world.GEM, x)
@@ -126,12 +156,12 @@ def kobold(x: int) -> str:
 
 def strip(depth: int) -> Grid:
     """The full-width strip, with the middle shaft, the sign and the ore."""
-    height, (left, right) = HEIGHT - STRIP + (EXTRA if depth == STEPPED else 0), MIDDLE
+    height, (left, right) = HEIGHT - STRIP + (EXTRA if depth in SHAPES else 0), MIDDLE
     g = stone.bricks(Grid(), 0, 0, stone.WIDTH, height, random.Random(f"shaft/{depth}"), TILE)
     g.rect(left, 0, right - left, height, stone.HOLE).rect(left - 1, 0, 1, height, stone.EDGE).rect(right, 0, 1, height, stone.EDGE)
     g.rect(140, 5, 46, 12, stone.WOOD_DARK).rect(141, 6, 44, 10, stone.WOOD).rect(135, 10, 5, 2, stone.WOOD_DARK)
     g.text(163, 8, f"-{depth} m", stone.TEXT, 1, "middle")
-    if depth == STEPPED:
+    if depth in SHAPES:
         return g
     rng = random.Random(f"ore/{depth}")
     for _ in range(5):
@@ -141,11 +171,11 @@ def strip(depth: int) -> Grid:
 
 def draw(depth: int) -> str:
     rng = random.Random(f"piece/{depth}")
-    stepped = depth == STEPPED
-    extra = EXTRA if stepped else 0
-    top_edge, bottom_edge, reach = -extra, HEIGHT + extra, 226 if stepped else 180  # reach: how far the hallway goes on
-    seen = stepped_outline() if stepped else outline(rng, depth)
-    g = stone.bricks(Grid(), 0, top_edge, stone.WIDTH if stepped else reach, STRIP + extra, rng, TILE)
+    shape = SHAPES.get(depth)
+    extra = EXTRA if shape else 0
+    top_edge, bottom_edge, reach = -extra, HEIGHT + extra, shape.reach if shape else 180  # reach: how far the hallway goes on
+    seen = own_outline(shape) if shape else outline(rng, depth)
+    g = stone.bricks(Grid(), 0, top_edge, stone.WIDTH if shape else reach, STRIP + extra, rng, TILE)
     for (x, y), colour in strip(depth).pixels.items():
         g.put(x, STRIP + y, colour)
     # The ladder from above, the hallway, and the opening of the middle shaft in its floor.
@@ -154,6 +184,8 @@ def draw(depth: int) -> str:
     g.rect(RIGHT, top_edge, 1, ROOF + extra, stone.EDGE)
     for x in range(RIGHT, reach):
         roof = ROOF - (x // 7 % 3 == 0)
+        if depth == 250 and CAVE[0] < x < CAVE[1]:
+            roof -= min(x - CAVE[0], CAVE[1] - x, 13)
         g.rect(x, roof, 1, FLOOR - roof, stone.HOLE).put(x, roof - 1, stone.EDGE)
     g.rect(LEFT - 1, FLOOR, reach + 1 - LEFT, 1, stone.STONE_LIGHT)
     g.rect(left, FLOOR, right - left, STRIP - FLOOR, stone.HOLE)
@@ -163,16 +195,15 @@ def draw(depth: int) -> str:
     g.rect(108, top, 1, bottom_edge - top, stone.WOOD).rect(114, top, 1, bottom_edge - top, stone.WOOD)
     for y in range(top + 2, bottom_edge, 4):
         g.rect(109, y, 5, 1, stone.WOOD_LIGHT)
-    if stepped:
+    if shape:
         g.rect(reach, ROOF - 1, 1, FLOOR - ROOF + 2, stone.EDGE)  # the hallway ends here
-        for x, y, ore in STEPPED_ORE:
+        for x, y, ore in shape.ore:
             g.nugget(x, y, 4, 3, ore)
-    for y in () if stepped else (5, 18):
+    for y in () if shape else (5, 18):
         g.nugget(rng.randrange(4, 22), y, 4, 3, rng.choice((gate.GOLD, gate.GEM, gate.COAL)))
     lively = glimpse(g, depth)
-    if stepped:
-        dark = kobold(207)
-    else:
+    dark = kobold(207) if depth == 120 else ""
+    if not shape:
         dark = "".join(f'<path fill="{stone.NIGHT}" opacity=".25" d="M{x} 0h{180 - x}v{STRIP}h-{180 - x}z"/>' for x in (138, 148))
     # The bucket hangs from a winch under the roof.
     winch = Grid().rect(119, ROOF, 11, 1, stone.WOOD_LIGHT).rect(122, ROOF + 1, 5, 3, stone.STEEL).rect(123, ROOF + 2, 3, 1, stone.STEEL_DARK)
@@ -183,7 +214,7 @@ def draw(depth: int) -> str:
     back = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, {**stone.DWARF_COLOURS, **dict.fromkeys("SWEN", stone.EMBER)})
     front = Grid().sprite(LEFT + 3, -10, stone.SMALL_DWARF, stone.DWARF_COLOURS)
     walk = 107 - LEFT - 3
-    start = f"translate(0,{top_edge}px)" if stepped else "none"
+    start = f"translate(0,{top_edge}px)" if shape else "none"
     css = (f".bucket{{transform:translate(0,{STRIP}px);animation:bucket 8s steps(38) infinite}}@keyframes bucket{{"
            f"0%{{transform:translate(0,{ROOF + 4}px)}}100%{{transform:translate(0,{bottom_edge}px)}}}}"
            f".trip{{animation:trip 16s infinite}}@keyframes trip{{0%{{transform:{start};animation-timing-function:steps({FLOOR // 2})}}"
@@ -194,7 +225,7 @@ def draw(depth: int) -> str:
            ".front{opacity:0;animation:front 16s steps(1) infinite}@keyframes front{0%,68%{opacity:0}22%{opacity:1}}")
     content = (below + g.svg() + lively + dark + f'<g clip-path="url(#below)">{bucket.svg("bucket")}</g>' + winch.svg()
                + stone.group(back.svg("back") + front.svg("front"), "trip"))
-    if stepped:  # the part above the usual top edge has negative rows
+    if shape:  # the part above the usual top edge has negative rows
         content = f'<g transform="translate(0 {extra})">{content}</g>'
     return stone.picture(
         stone.WIDTH, HEIGHT + 2 * extra, content,
