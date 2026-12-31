@@ -1,106 +1,119 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/DimitriGeers/DimitriGeers/master/gifs/banner-dimitri-geers.gif" align="middle">
-  <h1>Hello World!</h1>
-</div>
+<img src="./assets/gate.svg?v=8f78ee63435c" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
 
-
-
-<p align="center">
-
-<!-- Streak -->
-  <a href="https://git.io/streak-stats">
-    <img src="https://streak-stats.demolab.com?user=DimitriGeers&theme=elegant&border_radius=4.5&date_format=j%20M%5B%20Y%5D&mode=weekly&card_width=450&card_height=100"/>
-  </a>
-
-<!-- Activity Graph -->
-  <a href="https://git.io/streak-stats">
-    <img height=250 src="https://github-readme-activity-graph.vercel.app/graph?username=DimitriGeers&border_radius=0&custom_title=Activity%20Graph&hide_title=false&bg_color=03071e&color=81A1C1&line=e75d05&point=c96702&area_color=D8DEE9&title_color=f7d6b6&"/>
-  </a> 
-</p> 
-
-
-
-<!-- Visitors badge -->
-<p align="center">
-  <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2FDimitriGeers">
-    <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDimitriGeers&label=visitors&labelColor=%2303071e&countColor=%23e75d05&style=plastic" />
-  </a>
-</p>
-
+<p align="center"><sub>The lanterns light up as more people dig, first at the gate and then down in the mine. <a href="#the-dig">The dig is further down</a>, and there is a pick waiting for you.</sub></p>
 
 ## Hi, I'm Dimitri! 👋
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/DimitriGeers/DimitriGeers/master/gifs/by-day.gif" align="middle">
-  <h4>Service Delivery Manager | Analyst | Product Owner</h4>
-</div>
+By day I help teams deliver. By night I write code, automate things and play games. This page goes down in that order, so mind your head.
 
-<br>
+<img src="./assets/shaft-40.svg?v=fe523adb56ec" alt="" width="100%">
 
-I thrive at the intersection of technology and business, where strategy meets execution. With a passion for delivering value and solving complex problems, my role revolves around ensuring that teams work harmoniously to exceed customer expectations.
+## The Hold
 
-**What I Do:**
-- **Service Delivery Management**: Overseeing the end-to-end delivery process, ensuring services are delivered on time, within scope, and aligned with business goals. I bridge the gap between technical teams and stakeholders, making sure everyone is on the same page.
-- **Functional & Business Analysis**: Translating business requirements into actionable tasks and collaborating with cross-functional teams to implement solutions that drive growth and efficiency.
-- **Product Ownership**: Prioritising features, managing backlogs, and working closely with development teams to deliver products that resonate with users and stakeholders alike.
+*By day: Service Delivery Manager, Analyst, Product Owner*
 
-**Continuous Improvement**:  
-I believe in continuous learning and always seek opportunities to expand my skill set. Whether it's exploring new technologies or fine-tuning my leadership skills, I'm committed to staying at the forefront of my field.
+<img src="./assets/hold.svg?v=ecfbe52042f9" alt="Three dwarven halls in a timbered gallery, joined to the mine by ladders: in Delivery a dwarf sends off a loaded cart, in Analysis a plan turns a maze of tunnels into tidy steps, in Product a rack has gems on shelf one, then gold, iron and coal" width="100%">
 
----
+I work where technology meets business, and I like it best when a plan turns into something people can use.
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/DimitriGeers/DimitriGeers/master/gifs/by-night.gif" align="middle">
-  <h4>Programmer | Automation & IoT Enthusiast | Gamer</h4>
-</div>
+- **Service delivery:** I follow a service from start to finish, on time, within scope and in line with the business goals. I also keep the technical teams and the stakeholders on the same page.
+- **Functional and business analysis:** I translate what the business needs into work a team can pick up, and help build the solution across teams.
+- **Product ownership:** I set priorities, look after the backlog and work closely with developers on products that suit users and stakeholders alike.
 
-<br>
+I never stop learning, whether that means a new technology or a better way to lead.
 
-Once the professional hat is off, I dive into my passion for programming and gaming. I use my free time to explore creative solutions through code and automation.
+<img src="./assets/shaft-120.svg?v=bf9877da494a" alt="" width="100%">
 
-**Favourite Programming Languages:**
-- Python 🐍
-- JavaScript 📜
+## The Forge
 
-**Programming Challenges & Games**:  
-I enjoy taking on coding challenges, especially those that push my skills to new levels. Whether it's playing programming games like [Screeps](https://screeps.com) or building automation scripts to enhance gaming experiences, I love crafting efficient solutions.
+*By night: Programmer, Automation & IoT Enthusiast, Gamer*
 
-**Projects & Automation**:  
-In my spare time, I work on automating gameplay, developing macros, and creating personal projects that help me refine my skills.
+<img src="./assets/forge.svg?v=8c990465a931" alt="A forge joined to the mine by ladders: a dwarf hammers at an anvil beside a furnace, under two banners, while a small treasure chest with teeth sits on a belt and eats the crates" width="100%">
 
+When the professional helmet comes off, I light the forge.
 
-Check out my repositories to see what I’ve been working on!
+- **Favourite tools:** Python 🐍 and JavaScript 📜
+- **Coding challenges:** the harder ones especially, and games you play by programming, like [Screeps](https://screeps.com).
+- **Automation:** macros, scripts that take over parts of a game, and personal projects that sharpen my skills.
 
----
+<img src="./assets/shaft-250.svg?v=1095ef36ba63" alt="" width="100%">
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/DimitriGeers/DimitriGeers/master/gifs/connect.gif" align="middle">
-  <h4>I'm always open to discussing new ideas, sharing insights, or just having a chat</h4>
-</div>
+## The Seam
 
-<br>
+Everything I have dug up on GitHub so far, from the first lump of coal to the latest find. The more I built in a month, the better the ore.
 
-Whether you're interested in tech, gaming, or just want to connect, feel free to reach out through any of the platforms below ↓ .
+<img src="./assets/seam.svg?v=10f557f2beae" alt="A ladder and a hallway lead to a tunnel where a dwarf digs along a long vein of coal, iron, gold and gems: everything I found on GitHub" width="100%">
 
-<br>
+<!-- SEAM:SUMMARY:START -->
+<p align="center"><sub>259 contributions since 2017</sub></p>
+<!-- SEAM:SUMMARY:END -->
 
-<div align="center">
-  
-[![GitHub Badge](https://img.shields.io/badge/-GitHub-04071E?style=for-the-badge&logo=github&logoColor=E75D05)](https://github.com/DimitriGeers)
-[![LinkedIn Badge](https://img.shields.io/badge/-LinkedIn-04071E?style=for-the-badge&logo=linkedin&logoColor=E75D05)](https://www.linkedin.com/in/dimitrigeers/)
-[![Discord Badge](https://img.shields.io/badge/-Discord-04071E?style=for-the-badge&logo=discord&logoColor=E75D05)](https://www.linkedin.com/in/dimitrigeers/)
-[![Email Badge](https://img.shields.io/badge/-Email-04071E?style=for-the-badge&logo=gmail&logoColor=E75D05)](mailto:geersdimitri@gmail.com)
+<img src="./assets/shaft-400.svg?v=394e901ac42a" alt="" width="100%">
 
-</div>
+## The Dig
 
-<br>
-<br>
-<br>
-<br>
-<br>
+**This mine is real, and you can dig in it.** Pick a numbered site on the map, click its sign and submit the issue that opens. A dwarf digs there and tells you what turned up. Your tunnel stays.
 
-<p align=center>
-  <sub> Created with 🧡 by  <a href="https://github.com/MarieLynneBlock">Marie-Lynne Block</a> &nbsp;&nbsp;&nbsp; ©2024 </sub>
+<!-- DIG:MAP:START -->
+<p align="center">
+  <img src="./assets/map.svg?v=c250dbfb281b" alt="Map of level 1, The Old Cellars: 2 of 160 tiles are open. Nothing found yet. Numbered dig sites: G1, I1, G2, I2, H3." width="100%">
 </p>
 
+<p align="center">
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-1.svg?v=f9e44fb37e8c" alt="Dig site 1: G1" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-2.svg?v=aa78249f6eaf" alt="Dig site 2: I1" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G2&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-3.svg?v=5c61012eef51" alt="Dig site 3: G2" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I2&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-4.svg?v=351fdc9aa29c" alt="Dig site 4: I2" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20H3&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-5.svg?v=dc1cc13f2afc" alt="Dig site 5: H3" width="15%"></a>
+</p>
+<!-- DIG:MAP:END -->
 
+<!-- DIG:LOG:START -->
+<p align="center">
+  <strong>0 digs so far</strong><br>
+  <sub>Nobody has picked up the pick yet. The first dig is yours.</sub>
+</p>
+<!-- DIG:LOG:END -->
+
+<!-- DIG:FINISHED:START -->
+<!-- DIG:FINISHED:END -->
+
+<details>
+  <summary>How does this work?</summary>
+  <br>
+
+  The mountain already knows what it hides. A seed fixes where the ore, gems, caverns, relics and locals are on every level, and digging only reveals them. Somewhere in the bottom three rows there is a stairway to the next level.
+
+  - **Something glitters?** A small sparkle on the rock next to a tunnel means that something precious is behind it.
+  - **Not only the signs:** you can dig any tile next to an open tunnel. Open an issue with a title like `dig: C4`.
+  - **House rule:** ten digs per person per day.
+
+  Your issue starts a GitHub workflow. It opens the tile, redraws the images, answers you and closes the issue. Everything you see is pixel art drawn by plain Python, without any libraries.
+
+  Want to look behind the wall? The levels come from [`world.py`](generators/mine/world.py), the rules from [`dig.py`](generators/mine/dig.py) and the map from [`map.py`](generators/art/map.py). Looking up where the gems are is allowed, but the dwarves will know.
+</details>
+
+<br>
+
+<img src="./assets/shaft-600.svg?v=3689dfc1917c" alt="" width="100%">
+
+## The Lift
+
+I'm always open to new ideas, a good exchange of insights, or just a chat about tech or games.
+
+<img src="./assets/lift.svg?v=9a0491fac83d" alt="A dwarf waves goodbye from a lift in a lantern-lit shaft, between a game room with an arcade cabinet and a raven post with a letter box" width="100%">
+
+<p align="center">
+  <a href="https://github.com/DimitriGeers"><img src="./assets/to-github.svg?v=2c6c7ec9a27b" alt="GitHub" width="30%"></a>
+  <a href="https://www.linkedin.com/in/dimitrigeers/"><img src="./assets/to-linkedin.svg?v=57d5ff33fe93" alt="LinkedIn" width="30%"></a>
+  <a href="mailto:geersdimitri@gmail.com"><img src="./assets/to-email.svg?v=9671bcbbadbd" alt="Email" width="30%"></a>
+</p>
+
+<br>
+<br>
+<br>
+
+<p align="center">
+  <img src="./assets/chest.svg?v=74d329ab2563" alt="A dwarf opens a treasure chest and a gem in the shape of a heart rises out of it. Then he picks up a rubber duck and loses two levels" width="372"><br>
+  <sub>Created with <img src="./assets/heart.svg?v=486149b8d5f7" alt="love" width="18" align="absmiddle"> by <a href="https://github.com/MarieLynneBlock">Marie-Lynne Block</a> · <a href="https://themunchkinalgorithm.world">The Munchkin Algorithm</a> · © 2027</sub>
+</p>
