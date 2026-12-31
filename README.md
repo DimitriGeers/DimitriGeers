@@ -42,10 +42,10 @@ When the professional helmet comes off, I light the forge.
 
 Everything I have dug up on GitHub so far, from the first lump of coal to the latest find. The more I built in a month, the better the ore.
 
-<img src="./assets/seam.svg?v=10f557f2beae" alt="A ladder and a hallway lead to a tunnel where a dwarf digs along a long vein of coal, iron, gold and gems: everything I found on GitHub" width="100%">
+<img src="./assets/seam.svg?v=ab9f462975e1" alt="A ladder and a hallway lead to a tunnel where a dwarf digs along a long vein of coal, iron, gold and gems: everything I found on GitHub" width="100%">
 
 <!-- SEAM:SUMMARY:START -->
-<p align="center"><sub>259 contributions since 2017</sub></p>
+<p align="center"><sub>261 contributions since 2017</sub></p>
 <!-- SEAM:SUMMARY:END -->
 
 <img src="./assets/shaft-400.svg?v=394e901ac42a" alt="" width="100%">
