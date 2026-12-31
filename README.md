@@ -56,22 +56,23 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
 
 <!-- DIG:MAP:START -->
 <p align="center">
-  <img src="./assets/map.svg?v=9c2c0b49ed6a" alt="Map of level 1, The Old Cellars: 5 of 160 tiles are open. Found so far: 1 iron. Numbered dig sites: J1, G2, G3, I3, G4, H5." width="100%">
+  <img src="./assets/map.svg?v=179ac5f4e55e" alt="Map of level 1, The Old Cellars: 6 of 160 tiles are open. Found so far: 1 iron. Numbered dig sites: J1, G2, J3, G4, I4, H5." width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20J1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-1.svg?v=c7e11088aa55" alt="Dig site 1: J1" width="15%"></a>
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G2&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-2.svg?v=e2253b963ac6" alt="Dig site 2: G2" width="15%"></a>
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G3&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-3.svg?v=2fd3786ed58d" alt="Dig site 3: G3" width="15%"></a>
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I3&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-4.svg?v=2d9e52667a63" alt="Dig site 4: I3" width="15%"></a>
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G4&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-5.svg?v=609f5996a8b3" alt="Dig site 5: G4" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20J3&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-3.svg?v=673789f3d29c" alt="Dig site 3: J3" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G4&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-4.svg?v=6d31c35db833" alt="Dig site 4: G4" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I4&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-5.svg?v=c109a7296865" alt="Dig site 5: I4" width="15%"></a>
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20H5&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-6.svg?v=25ec3e680b92" alt="Dig site 6: H5" width="15%"></a>
 </p>
 <!-- DIG:MAP:END -->
 
 <!-- DIG:LOG:START -->
 <p align="center">
-  <strong>3 digs so far</strong><br>
+  <strong>4 digs so far</strong><br>
+  <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug I3 on level 1 and found rock</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug H4 on level 1 and found iron</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug H3 on level 1 and found rock</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug I1 on level 1 and found rock</sub>
