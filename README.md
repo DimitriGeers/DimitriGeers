@@ -48,6 +48,18 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
 <p align="center"><sub>261 contributions since 2017</sub></p>
 <!-- SEAM:SUMMARY:END -->
 
+## The Mead Hall
+
+*But I didn't get here all by myself.*
+
+<img src="./assets/hall.svg?v=d7a9e2c814a0" alt="A mead hall joined to the mine by a ladder: Marie-Lynne plays the lute on a small stage while Dimitri raises his mug to her from behind a long table with three free chairs. On the wall hang the banners of ByteBuddies and Switchfully" width="100%">
+
+Any dwarf can swing a pick. It takes good company to know where to dig, when to stop, and who left the duck there.
+
+- **The bard:** [Marie-Lynne Block](https://github.com/MarieLynneBlock), my wife. She carved this whole mine out of plain Python, and every hall sounds better with her in it. The first mug is always hers.
+- **The banners:** [ByteBuddies](https://github.com/ByteBuddies-HQ) and [Switchfully](https://github.com/switchfully).
+- **The empty chairs:** there is always room for one more, and the mead is already poured.
+
 <img src="./assets/shaft-400.svg?v=394e901ac42a" alt="" width="100%">
 
 ## The Dig
