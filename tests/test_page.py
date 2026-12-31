@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 from generators import play, stone
+from generators.art import hall
 from generators.mine import dig, seam, world
 from tests.test_mine import dig_to, fresh
 
@@ -48,6 +49,15 @@ class Page(unittest.TestCase):
         self.assertEqual(seam.summary(found), "6 contributions since 2024")
         for history in ([], found[:1], found):
             ET.fromstring(play.seam_art.draw(history))
+
+    def test_mead_hall_has_a_chair_for_every_guest(self):
+        self.assertLessEqual(len(hall.GUESTS), len(hall.SEATS))
+        empty = hall.draw()
+        with mock.patch.object(hall, "GUESTS", ({"B": "#123456"},) * len(hall.SEATS)):
+            full = hall.draw()
+        ET.fromstring(full)
+        self.assertNotIn("#123456", empty)
+        self.assertIn("#123456", full)
 
     def test_level_names_fit_on_the_map(self):
         for number in range(1, 100):
