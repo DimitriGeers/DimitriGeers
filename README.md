@@ -1,4 +1,4 @@
-<img src="./assets/gate.svg?v=5c8ae852858e" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
+<img src="./assets/gate.svg?v=d7474fc48d37" alt="A dwarf at a glowing gate in a snowy mountain at night. Below the snow the mine lies open, with a ladder, a cart on rails and a miner at work. More lanterns light up as visitors dig" width="100%">
 
 <p align="center"><sub>The lanterns light up as more people dig, first at the gate and then down in the mine. <a href="#the-dig">The dig is further down</a>, and there is a pick waiting for you.</sub></p>
 
@@ -56,13 +56,13 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
 
 <!-- DIG:MAP:START -->
 <p align="center">
-  <img src="./assets/map.svg?v=179ac5f4e55e" alt="Map of level 1, The Old Cellars: 6 of 160 tiles are open. Found so far: 1 iron. Numbered dig sites: J1, G2, J3, G4, I4, H5." width="100%">
+  <img src="./assets/map.svg?v=5730f382c780" alt="Map of level 1, The Old Cellars: 7 of 160 tiles are open. Found so far: 1 iron. Numbered dig sites: G1, K1, I2, G4, I4, H5." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20J1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-1.svg?v=c7e11088aa55" alt="Dig site 1: J1" width="15%"></a>
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G2&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-2.svg?v=e2253b963ac6" alt="Dig site 2: G2" width="15%"></a>
-  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20J3&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-3.svg?v=673789f3d29c" alt="Dig site 3: J3" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-1.svg?v=f9e44fb37e8c" alt="Dig site 1: G1" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20K1&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-2.svg?v=f3ee6f1e7268" alt="Dig site 2: K1" width="15%"></a>
+  <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I2&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-3.svg?v=52393316a03b" alt="Dig site 3: I2" width="15%"></a>
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20G4&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-4.svg?v=6d31c35db833" alt="Dig site 4: G4" width="15%"></a>
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20I4&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-5.svg?v=c109a7296865" alt="Dig site 5: I4" width="15%"></a>
   <a href="https://github.com/DimitriGeers/DimitriGeers/issues/new?title=dig%3A%20H5&amp;body=Press%20the%20green%20button%20below%20and%20a%20dwarf%20will%20dig%20here.%20The%20answer%20arrives%20in%20about%20a%20minute."><img src="./assets/site-6.svg?v=25ec3e680b92" alt="Dig site 6: H5" width="15%"></a>
@@ -71,7 +71,8 @@ Everything I have dug up on GitHub so far, from the first lump of coal to the la
 
 <!-- DIG:LOG:START -->
 <p align="center">
-  <strong>4 digs so far</strong><br>
+  <strong>5 digs so far</strong><br>
+  <sub><a href="https://github.com/DimitriGeers">@DimitriGeers</a> dug J1 on level 1 and found rock</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug I3 on level 1 and found rock</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug H4 on level 1 and found iron</sub><br>
   <sub><a href="https://github.com/MarieLynneBlock">@MarieLynneBlock</a> dug H3 on level 1 and found rock</sub><br>
